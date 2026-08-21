@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
->
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               maximum-scale=1.0,
+               user-scalable=no">
 
 <title>Do I Really Need This?</title>
 
 <style>
 
 /* =========================================================
-   PALETTE
-   ========================================================= */
+   COLORS
+========================================================= */
 
 :root {
     --forest: #0D3022;
@@ -31,7 +32,6 @@
     --gold-light: #D8B875;
 
     --border: rgba(242,235,221,.13);
-    --border-soft: rgba(242,235,221,.08);
 
     --danger: #D89A7C;
 }
@@ -39,7 +39,7 @@
 
 /* =========================================================
    RESET
-   ========================================================= */
+========================================================= */
 
 * {
     box-sizing: border-box;
@@ -55,11 +55,6 @@ body {
 
     overflow: hidden;
 }
-
-
-/* =========================================================
-   NOTION BACKGROUND
-   ========================================================= */
 
 body {
     background: #ffffff;
@@ -88,13 +83,8 @@ body {
 
 /* =========================================================
    OUTER 613 × 447 COMPOSITION
-
-   IMPORTANT:
-   Keep this aspect ratio intact.
-
-   This is the entire visual unit:
-   background + green widget.
-   ========================================================= */
+   DESKTOP — UNCHANGED
+========================================================= */
 
 .composition {
 
@@ -107,10 +97,9 @@ body {
 
     height: auto;
 
-    flex-shrink: 0;
+    flex: 0 0 auto;
 
-    background-image:
-        url("background.png");
+    background-image: url("background.png");
 
     background-repeat: no-repeat;
 
@@ -123,13 +112,8 @@ body {
 
 
 /* =========================================================
-   INNER GREEN WIDGET
-
-   DO NOT change these to height:100%.
-
-   These percentage values are what preserve the
-   decorative frame on mobile.
-   ========================================================= */
+   INNER FOREST GREEN WIDGET
+========================================================= */
 
 .widget {
 
@@ -140,9 +124,6 @@ body {
 
     top: 8.054%;
     bottom: 8.054%;
-
-    width: auto;
-    height: auto;
 
     background: var(--forest);
 
@@ -156,7 +137,7 @@ body {
 
 /* =========================================================
    SCREENS
-   ========================================================= */
+========================================================= */
 
 .screen {
 
@@ -174,11 +155,13 @@ body {
     border-radius: inherit;
 
     display: flex;
+
     flex-direction: column;
 
     overflow: hidden;
 
     opacity: 0;
+
     pointer-events: none;
 
     transform: translateX(8px);
@@ -191,6 +174,7 @@ body {
 .screen.active {
 
     opacity: 1;
+
     pointer-events: auto;
 
     transform: translateX(0);
@@ -199,7 +183,7 @@ body {
 
 /* =========================================================
    HEADER
-   ========================================================= */
+========================================================= */
 
 .header {
 
@@ -257,8 +241,8 @@ body {
 
 
 /* =========================================================
-   FORM AREA
-   ========================================================= */
+   FORM
+========================================================= */
 
 .form-area {
 
@@ -269,17 +253,13 @@ body {
     margin-top: 15px;
 
     display: flex;
+
     flex-direction: column;
 
     gap: 9px;
 
     overflow: hidden;
 }
-
-
-/* =========================================================
-   FIELD
-   ========================================================= */
 
 .field {
 
@@ -364,8 +344,16 @@ body {
     -webkit-appearance: none;
 
     background-image:
-        linear-gradient(45deg, transparent 50%, var(--gold) 50%),
-        linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+        linear-gradient(
+            45deg,
+            transparent 50%,
+            var(--gold) 50%
+        ),
+        linear-gradient(
+            135deg,
+            var(--gold) 50%,
+            transparent 50%
+        );
 
     background-position:
         calc(100% - 13px) 13px,
@@ -387,30 +375,28 @@ body {
 
 
 /* =========================================================
-   TWO COLUMN FIELDS
-   ========================================================= */
+   TWO COLUMN
+========================================================= */
 
 .field-grid {
 
     display: grid;
 
-    grid-template-columns:
-        1fr 1fr;
+    grid-template-columns: 1fr 1fr;
 
     gap: 12px;
 }
 
 
 /* =========================================================
-   YES / NO BUTTONS
-   ========================================================= */
+   YES / NO
+========================================================= */
 
 .choice-group {
 
     display: grid;
 
-    grid-template-columns:
-        1fr 1fr;
+    grid-template-columns: 1fr 1fr;
 
     gap: 7px;
 }
@@ -467,7 +453,7 @@ body {
 
 /* =========================================================
    VALIDATION
-   ========================================================= */
+========================================================= */
 
 .validation {
 
@@ -495,8 +481,8 @@ body {
 
 
 /* =========================================================
-   MAIN GOLD BUTTON
-   ========================================================= */
+   MAIN BUTTON
+========================================================= */
 
 .primary-button {
 
@@ -510,11 +496,9 @@ body {
 
     border-radius: 7px;
 
-    background:
-        var(--gold);
+    background: var(--gold);
 
-    color:
-        #10281B;
+    color: #10281B;
 
     font-size: 8.5px;
 
@@ -533,29 +517,31 @@ body {
 
 .primary-button:hover {
 
-    background:
-        var(--gold-light);
+    background: var(--gold-light);
 }
 
 .primary-button:active {
 
-    transform:
-        scale(.99);
+    transform: scale(.99);
 }
 
 
 /* =========================================================
    RESULT SCREEN
-   ========================================================= */
+========================================================= */
 
 .result-screen {
 
     text-align: center;
 
-    padding:
-        22px
-        27px
-        18px;
+    padding: 22px 27px 18px;
+}
+
+.result-icon {
+
+    font-size: 17px;
+
+    margin-bottom: 6px;
 }
 
 .result-kicker {
@@ -591,27 +577,13 @@ body {
     color: var(--cream);
 }
 
-.result-icon {
-
-    font-size: 17px;
-
-    margin-bottom: 6px;
-}
-
-
-/* =========================================================
-   RESULT BADGE
-   ========================================================= */
-
 .result-badge {
 
     display: inline-block;
 
     margin-top: 8px;
 
-    padding:
-        5px
-        12px;
+    padding: 5px 12px;
 
     border:
         1px solid
@@ -622,8 +594,7 @@ body {
     background:
         rgba(120,147,111,.13);
 
-    color:
-        #AABD9F;
+    color: #AABD9F;
 
     font-size: 7px;
 
@@ -631,11 +602,6 @@ body {
 
     letter-spacing: .10em;
 }
-
-
-/* =========================================================
-   RESULT CONTENT
-   ========================================================= */
 
 .result-content {
 
@@ -651,13 +617,8 @@ body {
 
     justify-content: center;
 
-    padding:
-        8px
-        0;
+    padding: 8px 0;
 }
-
-
-/* Main personalized statement */
 
 .result-message {
 
@@ -679,19 +640,13 @@ body {
     color: var(--cream);
 }
 
-
-/* Supporting explanation */
-
 .result-reason {
 
     width: 360px;
 
     max-width: 100%;
 
-    margin:
-        10px
-        0
-        0;
+    margin: 10px 0 0;
 
     font-size: 8px;
 
@@ -699,11 +654,6 @@ body {
 
     color: var(--cream-muted);
 }
-
-
-/* =========================================================
-   SCORE DETAILS
-   ========================================================= */
 
 .score-summary {
 
@@ -722,9 +672,7 @@ body {
 
 .score-pill {
 
-    padding:
-        5px
-        8px;
+    padding: 5px 8px;
 
     border:
         1px solid
@@ -737,20 +685,13 @@ body {
 
     font-size: 6.5px;
 
-    color:
-        var(--cream-muted);
+    color: var(--cream-muted);
 }
 
 .score-pill strong {
 
-    color:
-        var(--cream);
+    color: var(--cream);
 }
-
-
-/* =========================================================
-   WAIT MESSAGE
-   ========================================================= */
 
 .wait-tip {
 
@@ -762,11 +703,6 @@ body {
 
     font-weight: 600;
 }
-
-
-/* =========================================================
-   RESET
-   ========================================================= */
 
 .reset-button {
 
@@ -818,22 +754,358 @@ body {
 
 
 /* =========================================================
-   MOBILE SCALING
+   MOBILE
+   IMPORTANT:
+   The composition is allowed to become slightly taller.
+   We are NOT aggressively shrinking the UI.
+========================================================= */
 
-   The composition itself does NOT change geometry.
-   It simply scales down.
+@media (max-width: 613px) {
 
-   The outer frame remains intact.
-   ========================================================= */
+    html,
+    body {
 
-@media (max-width: 600px) {
+        width: 100%;
+        height: 100%;
+
+        overflow: hidden;
+    }
+
+
+    body {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+    }
+
+
+    /*
+       Instead of forcing the entire 613 × 447 unit
+       to become extremely small vertically, mobile
+       gets a little more vertical room.
+    */
+
+    .composition {
+
+        width: 100%;
+
+        max-width: 613px;
+
+        /*
+           Slightly taller mobile composition.
+           This gives the form breathing room.
+        */
+        aspect-ratio: 613 / 475;
+
+        flex: 0 0 auto;
+
+        overflow: hidden;
+
+        /*
+           Preserve the decorative image as much as possible.
+        */
+        background-size: cover;
+
+        background-position: center;
+    }
+
+
+    /*
+       Green card remains proportionally inset.
+    */
+
+    .widget {
+
+        left: 5.873%;
+        right: 5.873%;
+
+        top: 7.5%;
+        bottom: 7.5%;
+
+        border-radius: 18px;
+    }
+
+
+    /* -----------------------------------------------------
+       SCREEN
+    ----------------------------------------------------- */
 
     .screen {
 
         padding:
-            14px
+            15px
             16px
-            11px;
+            12px;
+    }
+
+
+    /* -----------------------------------------------------
+       HEADER
+    ----------------------------------------------------- */
+
+    .header-icon {
+
+        font-size: 13px;
+
+        margin-bottom: 4px;
+    }
+
+
+    .title {
+
+        font-size: 19px;
+
+        line-height: 1.05;
+    }
+
+
+    .subtitle {
+
+        font-size: 7.5px;
+
+        margin-top: 4px;
+    }
+
+
+    /* -----------------------------------------------------
+       FORM
+       Comfortable spacing — NOT cramped.
+    ----------------------------------------------------- */
+
+    .form-area {
+
+        margin-top: 11px;
+
+        gap: 7px;
+
+        overflow: hidden;
+    }
+
+
+    .field-label {
+
+        margin-bottom: 4px;
+
+        font-size: 6px;
+
+        line-height: 1.1;
+    }
+
+
+    .field-input,
+    .field-select {
+
+        height: 27px;
+
+        padding:
+            0
+            9px;
+
+        border-radius: 6px;
+
+        font-size: 8.5px;
+    }
+
+
+    .field-select {
+
+        background-position:
+            calc(100% - 11px) 11px,
+            calc(100% - 7px) 11px;
+
+        background-size:
+            4px 4px,
+            4px 4px;
+    }
+
+
+    .field-grid {
+
+        gap: 8px;
+    }
+
+
+    .choice-group {
+
+        gap: 7px;
+    }
+
+
+    .choice-button {
+
+        height: 27px;
+
+        border-radius: 6px;
+
+        font-size: 8px;
+    }
+
+
+    /* -----------------------------------------------------
+       VALIDATION
+    ----------------------------------------------------- */
+
+    .validation {
+
+        min-height: 9px;
+
+        margin-top: 1px;
+
+        font-size: 6px;
+    }
+
+
+    /* -----------------------------------------------------
+       BUTTON
+    ----------------------------------------------------- */
+
+    .primary-button {
+
+        height: 30px;
+
+        border-radius: 6px;
+
+        font-size: 7px;
+
+        margin-top: 4px;
+    }
+
+
+    /* -----------------------------------------------------
+       RESULT MOBILE
+    ----------------------------------------------------- */
+
+    .result-screen {
+
+        padding:
+            15px
+            16px
+            12px;
+    }
+
+
+    .result-icon {
+
+        font-size: 14px;
+
+        margin-bottom: 4px;
+    }
+
+
+    .result-kicker {
+
+        font-size: 6px;
+
+        margin-bottom: 4px;
+    }
+
+
+    .result-title {
+
+        font-size: 20px;
+    }
+
+
+    .result-badge {
+
+        margin-top: 6px;
+
+        padding:
+            4px
+            9px;
+
+        font-size: 6px;
+    }
+
+
+    .result-message {
+
+        font-size: 10px;
+
+        line-height: 1.35;
+    }
+
+
+    .result-reason {
+
+        margin-top: 7px;
+
+        font-size: 6.8px;
+
+        line-height: 1.4;
+    }
+
+
+    .score-summary {
+
+        margin-top: 8px;
+
+        gap: 4px;
+    }
+
+
+    .score-pill {
+
+        padding:
+            4px
+            6px;
+
+        font-size: 5px;
+    }
+
+
+    .wait-tip {
+
+        margin-top: 6px;
+
+        font-size: 6px;
+    }
+
+
+    .reset-button {
+
+        height: 27px;
+
+        font-size: 6.5px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   Still comfortable — only slightly smaller.
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .composition {
+
+        /*
+           Give very small phones a little more height.
+        */
+        aspect-ratio: 613 / 490;
+    }
+
+
+    .widget {
+
+        top: 7%;
+        bottom: 7%;
+
+        border-radius: 17px;
+    }
+
+
+    .screen {
+
+        padding:
+            13px
+            13px
+            10px;
     }
 
 
@@ -843,19 +1115,9 @@ body {
     }
 
 
-    .header-icon {
-
-        font-size: 11px;
-
-        margin-bottom: 3px;
-    }
-
-
     .subtitle {
 
         font-size: 7px;
-
-        margin-top: 3px;
     }
 
 
@@ -869,9 +1131,9 @@ body {
 
     .field-label {
 
+        font-size: 5.5px;
+
         margin-bottom: 3px;
-
-        font-size: 5.5px;
     }
 
 
@@ -879,257 +1141,24 @@ body {
     .field-select {
 
         height: 25px;
-
-        padding:
-            0
-            8px;
-
-        border-radius: 6px;
-
-        font-size: 7.5px;
-    }
-
-
-    .field-grid {
-
-        gap: 7px;
-    }
-
-
-    .choice-group {
-
-        gap: 5px;
-    }
-
-
-    .choice-button {
-
-        height: 25px;
-
-        border-radius: 6px;
-
-        font-size: 7px;
-    }
-
-
-    .validation {
-
-        min-height: 8px;
-
-        font-size: 5.5px;
-    }
-
-
-    .primary-button {
-
-        height: 27px;
-
-        border-radius: 6px;
-
-        font-size: 6.8px;
-    }
-
-
-    /* RESULT */
-
-    .result-screen {
-
-        padding:
-            14px
-            16px
-            11px;
-    }
-
-
-    .result-icon {
-
-        font-size: 12px;
-
-        margin-bottom: 4px;
-    }
-
-
-    .result-kicker {
-
-        font-size: 5.5px;
-
-        margin-bottom: 4px;
-    }
-
-
-    .result-title {
-
-        font-size: 18px;
-    }
-
-
-    .result-badge {
-
-        margin-top: 5px;
-
-        padding:
-            3px
-            8px;
-
-        font-size: 5.5px;
-    }
-
-
-    .result-message {
-
-        font-size: 9px;
-
-        line-height: 1.35;
-    }
-
-
-    .result-reason {
-
-        margin-top: 6px;
-
-        font-size: 6px;
-
-        line-height: 1.4;
-    }
-
-
-    .score-summary {
-
-        margin-top: 7px;
-
-        gap: 3px;
-    }
-
-
-    .score-pill {
-
-        padding:
-            3px
-            5px;
-
-        font-size: 4.8px;
-    }
-
-
-    .wait-tip {
-
-        margin-top: 5px;
-
-        font-size: 5.5px;
-    }
-
-
-    .reset-button {
-
-        height: 25px;
-
-        font-size: 6.5px;
-    }
-
-}
-
-
-/* =========================================================
-   VERY SMALL DEVICES
-   ========================================================= */
-
-@media (max-width: 380px) {
-
-    .screen {
-
-        padding:
-            11px
-            12px
-            9px;
-    }
-
-
-    .title {
-
-        font-size: 15px;
-    }
-
-
-    .subtitle {
-
-        font-size: 6px;
-    }
-
-
-    .form-area {
-
-        margin-top: 7px;
-
-        gap: 4px;
-    }
-
-
-    .field-label {
-
-        font-size: 5px;
-
-        margin-bottom: 2px;
-    }
-
-
-    .field-input,
-    .field-select {
-
-        height: 22px;
-
-        font-size: 6.5px;
-    }
-
-
-    .choice-button {
-
-        height: 22px;
-
-        font-size: 6.2px;
-    }
-
-
-    .primary-button {
-
-        height: 24px;
-
-        font-size: 6px;
-    }
-
-
-    .result-title {
-
-        font-size: 16px;
-    }
-
-
-    .result-message {
 
         font-size: 8px;
     }
 
 
-    .result-reason {
+    .choice-button {
 
-        font-size: 5.5px;
+        height: 25px;
+
+        font-size: 7.5px;
     }
 
 
-    .score-pill {
+    .primary-button {
 
-        font-size: 4.3px;
+        height: 29px;
 
-        padding:
-            3px
-            4px;
-    }
-
-
-    .reset-button {
-
-        height: 23px;
-
-        font-size: 5.8px;
+        font-size: 6.7px;
     }
 
 }
@@ -1141,23 +1170,14 @@ body {
 <body>
 
 
-<!-- =========================================================
-     COMPLETE 613 × 447 VISUAL UNIT
-     ========================================================= -->
-
 <div class="composition">
-
-
-    <!-- =====================================================
-         FOREST GREEN INTERACTIVE WIDGET
-         ===================================================== -->
 
     <div class="widget">
 
 
         <!-- =================================================
-             INITIAL / INPUT SCREEN
-             ================================================= -->
+             INPUT SCREEN
+        ================================================= -->
 
         <section
             class="screen active"
@@ -1187,8 +1207,6 @@ body {
             >
 
 
-                <!-- ITEM -->
-
                 <div class="field">
 
                     <label
@@ -1209,8 +1227,6 @@ body {
 
                 </div>
 
-
-                <!-- PRICE -->
 
                 <div class="field">
 
@@ -1233,8 +1249,6 @@ body {
 
                 </div>
 
-
-                <!-- USE FREQUENCY -->
 
                 <div class="field-grid">
 
@@ -1282,8 +1296,6 @@ body {
                     </div>
 
 
-                    <!-- WANT DURATION -->
-
                     <div class="field">
 
                         <label
@@ -1329,8 +1341,6 @@ body {
                 </div>
 
 
-                <!-- SIMILAR ITEM -->
-
                 <div class="field">
 
                     <label class="field-label">
@@ -1366,8 +1376,6 @@ body {
             </div>
 
 
-            <!-- VALIDATION -->
-
             <div
                 class="validation"
                 id="validation"
@@ -1375,8 +1383,6 @@ body {
                 Almost there — fill in the details above.
             </div>
 
-
-            <!-- DECIDE -->
 
             <button
                 type="button"
@@ -1391,7 +1397,7 @@ body {
 
         <!-- =================================================
              RESULT SCREEN
-             ================================================= -->
+        ================================================= -->
 
         <section
             class="screen result-screen"
@@ -1435,18 +1441,15 @@ body {
                     id="resultMessage"
                 ></p>
 
-
                 <p
                     class="result-reason"
                     id="resultReason"
                 ></p>
 
-
                 <div
                     class="score-summary"
                     id="scoreSummary"
                 ></div>
-
 
                 <div
                     class="wait-tip"
@@ -1476,7 +1479,7 @@ body {
 
 /* =========================================================
    ELEMENTS
-   ========================================================= */
+========================================================= */
 
 const inputScreen =
     document.getElementById("inputScreen");
@@ -1495,9 +1498,6 @@ const frequency =
 
 const wanted =
     document.getElementById("wanted");
-
-const similarChoice =
-    document.getElementById("similarChoice");
 
 const validation =
     document.getElementById("validation");
@@ -1529,17 +1529,12 @@ const scoreSummary =
 const waitTip =
     document.getElementById("waitTip");
 
-
-/* =========================================================
-   STATE
-   ========================================================= */
-
 let similarValue = "";
 
 
 /* =========================================================
-   YES / NO SELECTION
-   ========================================================= */
+   YES / NO
+========================================================= */
 
 document
     .querySelectorAll(
@@ -1554,7 +1549,6 @@ document
                 similarValue =
                     button.dataset.value;
 
-
                 document
                     .querySelectorAll(
                         "#similarChoice .choice-button"
@@ -1567,11 +1561,9 @@ document
 
                     });
 
-
                 button.classList.add(
                     "selected"
                 );
-
 
                 validation.classList.remove(
                     "show"
@@ -1584,8 +1576,8 @@ document
 
 
 /* =========================================================
-   CLEAR VALIDATION ON INPUT
-   ========================================================= */
+   VALIDATION
+========================================================= */
 
 [
     itemName,
@@ -1597,32 +1589,19 @@ document
     element.addEventListener(
         "input",
         () => {
-
-            validation.classList.remove(
-                "show"
-            );
-
+            validation.classList.remove("show");
         }
     );
-
 
     element.addEventListener(
         "change",
         () => {
-
-            validation.classList.remove(
-                "show"
-            );
-
+            validation.classList.remove("show");
         }
     );
 
 });
 
-
-/* =========================================================
-   VALIDATION
-   ========================================================= */
 
 function validate() {
 
@@ -1631,15 +1610,12 @@ function validate() {
         validation.textContent =
             "Almost there — tell me what you're buying first.";
 
-        validation.classList.add(
-            "show"
-        );
+        validation.classList.add("show");
 
         itemName.focus();
 
         return false;
     }
-
 
     if (
         price.value === "" ||
@@ -1649,346 +1625,144 @@ function validate() {
         validation.textContent =
             "Add the price so I can factor it in.";
 
-        validation.classList.add(
-            "show"
-        );
+        validation.classList.add("show");
 
         price.focus();
 
         return false;
     }
 
-
     if (!frequency.value) {
 
         validation.textContent =
             "Tell me how often you think you'll use it.";
 
-        validation.classList.add(
-            "show"
-        );
+        validation.classList.add("show");
 
         frequency.focus();
 
         return false;
     }
 
-
     if (!similarValue) {
 
         validation.textContent =
             "Tell me whether you already own something similar.";
 
-        validation.classList.add(
-            "show"
-        );
+        validation.classList.add("show");
 
         return false;
     }
-
 
     if (!wanted.value) {
 
         validation.textContent =
             "Tell me how long you've wanted it.";
 
-        validation.classList.add(
-            "show"
-        );
-
-        wanted.focus();
+        validation.classList.add("show");
 
         return false;
     }
 
-
-    validation.classList.remove(
-        "show"
-    );
+    validation.classList.remove("show");
 
     return true;
 }
 
 
 /* =========================================================
-   SCORE COMPONENTS
-   ========================================================= */
-
-
-/*
-   FREQUENCY
-
-   Daily              +4
-   Several/week       +3
-   Weekly             +2
-   Monthly            +1
-   Rarely             -2
-*/
+   SCORING
+========================================================= */
 
 const frequencyScores = {
 
     daily: 4,
-
     several: 3,
-
     weekly: 2,
-
     monthly: 1,
-
     rarely: -2
 
 };
 
-
-/*
-   WANT DURATION
-
-   Less than week     -3
-   1–4 weeks          -1
-   1–3 months         +1
-   3–6 months         +2
-   6+ months          +3
-*/
-
 const wantedScores = {
 
     week: -3,
-
     weeks: -1,
-
     months1: 1,
-
     months3: 2,
-
     months6: 3
 
 };
 
-
-/*
-   SIMILAR ITEM
-
-   No      +3
-   Yes     -3
-*/
-
 const similarScores = {
 
     no: 3,
-
     yes: -3
 
 };
 
 
-/*
-   PRICE
-
-   Price is intentionally NOT tied to income.
-
-   Instead it becomes more significant as a purchase
-   gets expensive, while frequent use can offset that
-   concern.
-
-   0–50       +1
-   51–150      0
-   151–300    -1
-   301–500    -2
-   500+       -3
-*/
-
 function getPriceScore(value) {
 
-    if (value <= 50) {
+    if (value <= 50) return 1;
 
-        return 1;
+    if (value <= 150) return 0;
 
-    }
+    if (value <= 300) return -1;
 
-    if (value <= 150) {
-
-        return 0;
-
-    }
-
-    if (value <= 300) {
-
-        return -1;
-
-    }
-
-    if (value <= 500) {
-
-        return -2;
-
-    }
+    if (value <= 500) return -2;
 
     return -3;
 }
 
 
 /* =========================================================
-   FREQUENCY TEXT
-   ========================================================= */
+   TEXT HELPERS
+========================================================= */
 
 function frequencyText(value) {
 
-    const text = {
+    return {
 
-        daily:
-            "daily",
+        daily: "daily",
+        several: "several times a week",
+        weekly: "weekly",
+        monthly: "a few times a month",
+        rarely: "rarely"
 
-        several:
-            "several times a week",
+    }[value];
 
-        weekly:
-            "weekly",
-
-        monthly:
-            "a few times a month",
-
-        rarely:
-            "rarely"
-
-    };
-
-    return text[value];
 }
 
 
-/* =========================================================
-   WANT TEXT
-   ========================================================= */
-
 function wantedText(value) {
 
-    const text = {
+    return {
 
-        week:
-            "less than a week",
+        week: "less than a week",
+        weeks: "1–4 weeks",
+        months1: "1–3 months",
+        months3: "3–6 months",
+        months6: "6+ months"
 
-        weeks:
-            "1–4 weeks",
+    }[value];
 
-        months1:
-            "1–3 months",
-
-        months3:
-            "3–6 months",
-
-        months6:
-            "6+ months"
-
-    };
-
-    return text[value];
 }
 
 
 /* =========================================================
    DECISION
-   ========================================================= */
+========================================================= */
 
 function makeDecision() {
 
-    const name =
-        itemName.value.trim();
+    const data = {
 
-    const priceValue =
-        Number(price.value);
+        name:
+            itemName.value.trim(),
 
-
-    const frequencyScore =
-        frequencyScores[
-            frequency.value
-        ];
-
-    const wantedScore =
-        wantedScores[
-            wanted.value
-        ];
-
-    const similarScore =
-        similarScores[
-            similarValue
-        ];
-
-    const priceScore =
-        getPriceScore(
-            priceValue
-        );
-
-
-    /*
-       Total range:
-
-       Frequency       -2 to +4
-       Want duration   -3 to +3
-       Similar         -3 to +3
-       Price           -3 to +1
-
-       Minimum: -11
-       Maximum: +11
-    */
-
-    let score =
-        frequencyScore +
-        wantedScore +
-        similarScore +
-        priceScore;
-
-
-    /*
-       Extra value signal:
-
-       If something is both frequently used AND
-       has been wanted for a long time, give it
-       a small intentionality bonus.
-    */
-
-    if (
-        frequencyScore >= 3 &&
-        wantedScore >= 2
-    ) {
-
-        score += 1;
-
-    }
-
-
-    /*
-       Strong redundancy penalty.
-
-       If they already own something similar AND
-       use case is low, this should be a strong
-       warning regardless of the other answers.
-    */
-
-    if (
-        similarValue === "yes" &&
-        frequencyScore <= 1
-    ) {
-
-        score -= 2;
-
-    }
-
-
-    return {
-
-        name,
-
-        priceValue,
-
-        frequencyScore,
-
-        wantedScore,
-
-        similarScore,
-
-        priceScore,
-
-        score,
+        priceValue:
+            Number(price.value),
 
         frequency:
             frequency.value,
@@ -2001,77 +1775,88 @@ function makeDecision() {
 
     };
 
+
+    data.frequencyScore =
+        frequencyScores[data.frequency];
+
+    data.wantedScore =
+        wantedScores[data.wanted];
+
+    data.similarScore =
+        similarScores[data.similar];
+
+    data.priceScore =
+        getPriceScore(data.priceValue);
+
+
+    data.score =
+        data.frequencyScore +
+        data.wantedScore +
+        data.similarScore +
+        data.priceScore;
+
+
+    if (
+        data.frequencyScore >= 3 &&
+        data.wantedScore >= 2
+    ) {
+
+        data.score += 1;
+
+    }
+
+
+    if (
+        data.similar === "yes" &&
+        data.frequencyScore <= 1
+    ) {
+
+        data.score -= 2;
+
+    }
+
+
+    return data;
 }
 
 
 /* =========================================================
-   RESULT CATEGORY
-   ========================================================= */
+   CATEGORY
+========================================================= */
 
 function getCategory(data) {
 
-    /*
-       Clear intentional purchase
-    */
-
-    if (
-        data.score >= 5
-    ) {
+    if (data.score >= 5) {
 
         return {
 
-            title:
-                "WORTH CONSIDERING",
-
-            icon:
-                "🟢",
-
-            badge:
-                "INTENTIONAL PURCHASE"
+            title: "WORTH CONSIDERING",
+            icon: "🟢",
+            badge: "INTENTIONAL PURCHASE"
 
         };
 
     }
 
 
-    /*
-       Strong impulse / redundancy
-    */
-
-    if (
-        data.score <= 0
-    ) {
+    if (data.score <= 0) {
 
         return {
 
-            title:
-                "SKIP FOR NOW",
-
-            icon:
-                "🔴",
-
-            badge:
-                "PROBABLY NOT NECESSARY"
+            title: "SKIP FOR NOW",
+            icon: "🔴",
+            badge: "PROBABLY NOT NECESSARY"
 
         };
 
     }
 
-
-    /*
-       Middle ground
-    */
 
     return {
 
-        title:
-            "PAUSE",
-
-        icon:
-            "🟡",
-
-        badge:
-            "GIVE IT A LITTLE MORE TIME"
+        title: "PAUSE",
+        icon: "🟡",
+        badge: "GIVE IT A LITTLE MORE TIME"
 
     };
 
@@ -2079,30 +1864,20 @@ function getCategory(data) {
 
 
 /* =========================================================
-   PERSONALIZED MESSAGE
-   ========================================================= */
+   MESSAGE
+========================================================= */
 
 function buildMessage(data, category) {
 
     const name =
         data.name;
 
-
-    const frequency =
-        frequencyText(
-            data.frequency
-        );
-
+    const freq =
+        frequencyText(data.frequency);
 
     const wanted =
-        wantedText(
-            data.wanted
-        );
+        wantedText(data.wanted);
 
-
-    /* -----------------------------------------
-       WORTH CONSIDERING
-       ----------------------------------------- */
 
     if (
         category.title ===
@@ -2116,7 +1891,7 @@ function buildMessage(data, category) {
 
             return (
                 `You've wanted ${name} for ${wanted} ` +
-                `and expect to use it ${frequency}.`
+                `and expect to use it ${freq}.`
             );
 
         }
@@ -2142,10 +1917,6 @@ function buildMessage(data, category) {
 
     }
 
-
-    /* -----------------------------------------
-       PAUSE
-       ----------------------------------------- */
 
     if (
         category.title ===
@@ -2186,10 +1957,6 @@ function buildMessage(data, category) {
     }
 
 
-    /* -----------------------------------------
-       SKIP
-       ----------------------------------------- */
-
     if (
         data.similar === "yes" &&
         data.frequencyScore <= 1
@@ -2216,9 +1983,7 @@ function buildMessage(data, category) {
     }
 
 
-    if (
-        data.priceScore <= -2
-    ) {
+    if (data.priceScore <= -2) {
 
         return (
             `${name} is relatively expensive without enough ` +
@@ -2237,70 +2002,60 @@ function buildMessage(data, category) {
 
 
 /* =========================================================
-   SUPPORTING REASON
-   ========================================================= */
+   REASON
+========================================================= */
 
 function buildReason(data, category) {
 
     const reasons = [];
 
 
-    if (
-        data.frequencyScore >= 3
-    ) {
+    if (data.frequencyScore >= 3) {
 
-        reasons.push(
-            `frequent use`
-        );
+        reasons.push("frequent use");
 
     }
-    else if (
-        data.frequencyScore <= 0
-    ) {
+    else if (data.frequencyScore <= 0) {
 
-        reasons.push(
-            `limited use`
-        );
+        reasons.push("limited use");
 
     }
 
 
-    if (
-        data.wantedScore >= 2
-    ) {
+    if (data.wantedScore >= 2) {
 
-        reasons.push(
-            `a lasting desire`
-        );
+        reasons.push("a lasting desire");
 
     }
-    else if (
-        data.wantedScore <= -1
-    ) {
+    else if (data.wantedScore <= -1) {
 
-        reasons.push(
-            `a very recent desire`
-        );
+        reasons.push("a very recent desire");
 
     }
 
 
-    if (
-        data.similar === "no"
-    ) {
+    if (data.similar === "no") {
 
-        reasons.push(
-            `no obvious duplicate`
-        );
+        reasons.push("no obvious duplicate");
 
     }
     else {
 
         reasons.push(
-            `something similar already in your life`
+            "something similar already in your life"
         );
 
     }
+
+
+    const formatted =
+        reasons.length === 1
+            ? reasons[0]
+            : reasons.length === 2
+                ? reasons[0] + " and " + reasons[1]
+                : reasons.slice(0,-1).join(", ") +
+                  ", and " +
+                  reasons[reasons.length - 1];
 
 
     if (
@@ -2309,7 +2064,7 @@ function buildReason(data, category) {
     ) {
 
         return (
-            `The strongest signals are ${formatReasons(reasons)}. ` +
+            `The strongest signals are ${formatted}. ` +
             `That combination points toward a more intentional purchase.`
         );
 
@@ -2322,7 +2077,7 @@ function buildReason(data, category) {
     ) {
 
         return (
-            `The signals are mixed: ${formatReasons(reasons)}. ` +
+            `The signals are mixed: ${formatted}. ` +
             `Waiting briefly can help separate genuine need from impulse.`
         );
 
@@ -2330,43 +2085,8 @@ function buildReason(data, category) {
 
 
     return (
-        `The strongest warning signs are ${formatReasons(reasons)}. ` +
+        `The strongest warning signs are ${formatted}. ` +
         `Right now, the purchase looks more optional than necessary.`
-    );
-
-}
-
-
-function formatReasons(reasons) {
-
-    if (
-        reasons.length === 1
-    ) {
-
-        return reasons[0];
-
-    }
-
-
-    if (
-        reasons.length === 2
-    ) {
-
-        return (
-            reasons[0] +
-            " and " +
-            reasons[1]
-        );
-
-    }
-
-
-    return (
-        reasons
-            .slice(0, -1)
-            .join(", ") +
-        ", and " +
-        reasons[reasons.length - 1]
     );
 
 }
@@ -2374,29 +2094,21 @@ function formatReasons(reasons) {
 
 /* =========================================================
    WAIT TIP
-   ========================================================= */
+========================================================= */
 
 function getWaitTip(data, category) {
 
-    if (
-        category.title ===
-        "PAUSE"
-    ) {
+    if (category.title === "PAUSE") {
 
         return "Try waiting 48 hours before deciding.";
 
     }
 
-
-    if (
-        category.title ===
-        "SKIP FOR NOW"
-    ) {
+    if (category.title === "SKIP FOR NOW") {
 
         return "Keep it on your wishlist instead of your cart.";
 
     }
-
 
     if (
         data.wanted === "months6" &&
@@ -2407,42 +2119,24 @@ function getWaitTip(data, category) {
 
     }
 
-
     return "";
-
 }
 
 
 /* =========================================================
    SCORE SUMMARY
-   ========================================================= */
+========================================================= */
 
 function renderScoreSummary(data) {
 
     scoreSummary.innerHTML = "";
 
-
     const items = [
 
-        {
-            label: "Use",
-            value: data.frequencyScore
-        },
-
-        {
-            label: "Want",
-            value: data.wantedScore
-        },
-
-        {
-            label: "Duplicate",
-            value: data.similarScore
-        },
-
-        {
-            label: "Price",
-            value: data.priceScore
-        }
+        ["Use", data.frequencyScore],
+        ["Want", data.wantedScore],
+        ["Duplicate", data.similarScore],
+        ["Price", data.priceScore]
 
     ];
 
@@ -2450,24 +2144,16 @@ function renderScoreSummary(data) {
     items.forEach(item => {
 
         const pill =
-            document.createElement(
-                "div"
-            );
-
+            document.createElement("div");
 
         pill.className =
             "score-pill";
 
-
         const sign =
-            item.value > 0
-                ? "+"
-                : "";
-
+            item[1] > 0 ? "+" : "";
 
         pill.innerHTML =
-            `${item.label} <strong>${sign}${item.value}</strong>`;
-
+            `${item[0]} <strong>${sign}${item[1]}</strong>`;
 
         scoreSummary.appendChild(
             pill
@@ -2480,7 +2166,7 @@ function renderScoreSummary(data) {
 
 /* =========================================================
    SHOW RESULT
-   ========================================================= */
+========================================================= */
 
 function showResult() {
 
@@ -2494,7 +2180,6 @@ function showResult() {
     const data =
         makeDecision();
 
-
     const category =
         getCategory(data);
 
@@ -2502,14 +2187,11 @@ function showResult() {
     resultIcon.textContent =
         category.icon;
 
-
     resultTitle.textContent =
         category.title;
 
-
     resultBadge.textContent =
         category.badge;
-
 
     resultMessage.textContent =
         buildMessage(
@@ -2517,20 +2199,17 @@ function showResult() {
             category
         );
 
-
     resultReason.textContent =
         buildReason(
             data,
             category
         );
 
-
     waitTip.textContent =
         getWaitTip(
             data,
             category
         );
-
 
     renderScoreSummary(
         data
@@ -2541,7 +2220,6 @@ function showResult() {
         "active"
     );
 
-
     resultScreen.classList.add(
         "active"
     );
@@ -2550,8 +2228,8 @@ function showResult() {
 
 
 /* =========================================================
-   DECIDE BUTTON
-   ========================================================= */
+   DECIDE
+========================================================= */
 
 decideButton.addEventListener(
     "click",
@@ -2561,31 +2239,21 @@ decideButton.addEventListener(
 
 /* =========================================================
    RESET
-   ========================================================= */
+========================================================= */
 
 resetButton.addEventListener(
     "click",
     () => {
 
-        /* Clear inputs */
+        itemName.value = "";
 
-        itemName.value =
-            "";
+        price.value = "";
 
-        price.value =
-            "";
+        frequency.value = "";
 
-        frequency.value =
-            "";
+        wanted.value = "";
 
-        wanted.value =
-            "";
-
-
-        /* Clear Yes / No */
-
-        similarValue =
-            "";
+        similarValue = "";
 
 
         document
@@ -2601,27 +2269,18 @@ resetButton.addEventListener(
             });
 
 
-        /* Clear result */
+        resultMessage.textContent = "";
 
-        resultMessage.textContent =
-            "";
+        resultReason.textContent = "";
 
-        resultReason.textContent =
-            "";
+        waitTip.textContent = "";
 
-        waitTip.textContent =
-            "";
-
-        scoreSummary.innerHTML =
-            "";
-
+        scoreSummary.innerHTML = "";
 
         validation.classList.remove(
             "show"
         );
 
-
-        /* Return to beginning */
 
         resultScreen.classList.remove(
             "active"
@@ -2631,33 +2290,19 @@ resetButton.addEventListener(
             "active"
         );
 
-
-        /* Put cursor back in first field */
-
-        setTimeout(
-            () => {
-
-                itemName.focus();
-
-            },
-            220
-        );
-
     }
 );
 
 
 /* =========================================================
-   ENTER KEY SUPPORT
-   ========================================================= */
+   ENTER KEY
+========================================================= */
 
 itemName.addEventListener(
     "keydown",
     event => {
 
-        if (
-            event.key === "Enter"
-        ) {
+        if (event.key === "Enter") {
 
             decideButton.click();
 
@@ -2671,9 +2316,7 @@ price.addEventListener(
     "keydown",
     event => {
 
-        if (
-            event.key === "Enter"
-        ) {
+        if (event.key === "Enter") {
 
             decideButton.click();
 
