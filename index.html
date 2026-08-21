@@ -1,481 +1,2688 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Do I Really Need This?</title>
-    <style>
-        /* Notion Theme Integration */
-        :root {
-            --notion-bg: #ffffff;
-            --beige-frame: #F4F0EA;
-        }
+<meta charset="UTF-8">
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --notion-bg: #191919;
-            }
-        }
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+<title>Do I Really Need This?</title>
 
-        body {
-            background-color: var(--notion-bg);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            overflow: hidden;
-        }
+<style>
 
-        /* Outer Composition (613 x 447 ratio) */
-        .widget-outer-container {
-            position: relative;
-            width: 100%;
-            max-width: 613px;
-            aspect-ratio: 613 / 447;
-            background-image: url('background.png');
-            background-size: cover;
-            background-position: center;
-            background-color: var(--beige-frame);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        }
+/* =========================================================
+   PALETTE
+   ========================================================= */
 
-        /* Inner Forest Green Interactive Widget (Exact percentage anchors) */
-        .widget-inner {
-            position: absolute;
-            left: 5.873%;
-            right: 5.873%;
-            top: 8.054%;
-            bottom: 8.054%;
-            background-color: #0D2F22;
-            border-radius: 10px;
-            color: #F4F0EA;
-            padding: 14px 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: inset 0 0 0 1px rgba(244, 240, 234, 0.1);
-            overflow: hidden;
-        }
+:root {
+    --forest: #0D3022;
+    --forest-2: #123A2A;
+    --forest-3: #163F2E;
 
-        /* Scroll Area to prevent overflowing */
-        .widget-scroll-area {
-            flex-grow: 1;
-            overflow-y: auto;
-            padding-right: 2px;
-            scrollbar-width: thin;
-            scrollbar-color: rgba(244, 240, 234, 0.2) transparent;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+    --cream: #F2EBDD;
+    --cream-muted: #C9C1B2;
 
-        .widget-scroll-area::-webkit-scrollbar {
-            width: 3px;
-        }
+    --sage: #78936F;
+    --sage-soft: rgba(120,147,111,.16);
 
-        .widget-scroll-area::-webkit-scrollbar-thumb {
-            background: rgba(244, 240, 234, 0.2);
-            border-radius: 3px;
-        }
+    --gold: #C9A45C;
+    --gold-light: #D8B875;
 
-        /* Header */
-        .widget-header {
-            text-align: center;
-            margin-bottom: 2px;
-        }
+    --border: rgba(242,235,221,.13);
+    --border-soft: rgba(242,235,221,.08);
 
-        .widget-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            color: #F4F0EA;
-            font-family: Georgia, serif;
-        }
+    --danger: #D89A7C;
+}
 
-        .widget-subtitle {
-            font-size: 0.62rem;
-            color: #A3B8B0;
-            margin-top: 1px;
-        }
 
-        /* Form Controls */
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
+/* =========================================================
+   RESET
+   ========================================================= */
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .form-label {
-            font-size: 0.6rem;
-            font-weight: 700;
-            color: #D4AF37;
-            letter-spacing: 0.5px;
-        }
+html,
+body {
+    margin: 0;
+    padding: 0;
 
-        .form-input, .form-select {
-            background: rgba(244, 240, 234, 0.07);
-            border: 1px solid rgba(244, 240, 234, 0.15);
-            border-radius: 5px;
-            padding: 5px 8px;
-            color: #FFFFFF;
-            font-size: 0.7rem;
-            outline: none;
-            width: 100%;
-            transition: border-color 0.2s;
-        }
+    width: 100%;
+    height: 100%;
 
-        .form-input:focus, .form-select:focus {
-            border-color: #D4AF37;
-        }
+    overflow: hidden;
+}
 
-        .form-select option {
-            background-color: #0D2F22;
-            color: #FFFFFF;
-        }
 
-        /* Selectable Pill Radio Options */
-        .pill-options {
-            display: flex;
-            gap: 4px;
-            flex-wrap: wrap;
-        }
+/* =========================================================
+   NOTION BACKGROUND
+   ========================================================= */
 
-        .option-pill {
-            background: rgba(244, 240, 234, 0.06);
-            border: 1px solid rgba(244, 240, 234, 0.12);
-            color: #C2D0C9;
-            padding: 3px 8px;
-            border-radius: 12px;
-            font-size: 0.62rem;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
+body {
+    background: #ffffff;
 
-        .option-pill:hover {
-            background: rgba(244, 240, 234, 0.15);
-            color: #FFF;
-        }
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        .option-pill.active {
-            background: #F4F0EA;
-            color: #0D2F22;
-            border-color: #F4F0EA;
-            font-weight: 600;
-        }
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
 
-        /* Footer Actions */
-        .widget-footer {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            margin-top: 4px;
-            padding-top: 4px;
-            border-top: 1px solid rgba(244, 240, 234, 0.08);
-            flex-shrink: 0;
-        }
+    color: var(--cream);
+}
 
-        .error-message {
-            font-size: 0.58rem;
-            color: #E0A96D;
-            text-align: center;
-            height: 10px;
-            visibility: hidden;
-        }
+@media (prefers-color-scheme: dark) {
 
-        .error-message.visible {
-            visibility: visible;
-        }
+    body {
+        background: #191919;
+    }
 
-        .btn-main {
-            background-color: #D4AF37;
-            color: #0D2F22;
-            border: none;
-            padding: 7px;
-            border-radius: 5px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            width: 100%;
-            transition: opacity 0.2s, transform 0.1s;
-        }
+}
 
-        .btn-main:hover {
-            opacity: 0.9;
-        }
 
-        .btn-main:active {
-            transform: scale(0.98);
-        }
+/* =========================================================
+   OUTER 613 × 447 COMPOSITION
 
-        /* Result View State */
-        .result-state {
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            height: 100%;
-            animation: fadeIn 0.3s ease forwards;
-        }
+   IMPORTANT:
+   Keep this aspect ratio intact.
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+   This is the entire visual unit:
+   background + green widget.
+   ========================================================= */
 
-        .result-badge {
-            font-size: 0.58rem;
-            letter-spacing: 1.5px;
-            color: #D4AF37;
-            margin-bottom: 3px;
-            font-weight: 700;
-        }
+.composition {
 
-        .result-headline {
-            font-size: 1rem;
-            font-family: Georgia, serif;
-            color: #FFFFFF;
-            margin-bottom: 6px;
-        }
+    position: relative;
 
-        .result-reason {
-            font-size: 0.68rem;
-            color: #C2D0C9;
-            background: rgba(244, 240, 234, 0.05);
-            padding: 6px 12px;
-            border-radius: 6px;
-            border-left: 2px solid #D4AF37;
-            margin-bottom: 6px;
-            max-width: 95%;
-            line-height: 1.3;
-            text-align: left;
-        }
+    width: 100%;
+    max-width: 613px;
 
-        .result-subline {
-            font-size: 0.6rem;
-            color: #A3B8B0;
-            margin-bottom: 10px;
-        }
+    aspect-ratio: 613 / 447;
 
-        .btn-reset {
-            background-color: rgba(244, 240, 234, 0.1);
-            border: 1px solid rgba(244, 240, 234, 0.2);
-            color: #F4F0EA;
-            padding: 5px 14px;
-            border-radius: 5px;
-            font-size: 0.65rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
+    height: auto;
 
-        .btn-reset:hover {
-            background-color: rgba(244, 240, 234, 0.2);
-        }
-    </style>
+    flex-shrink: 0;
+
+    background-image:
+        url("background.png");
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+
+    background-size: 100% 100%;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   INNER GREEN WIDGET
+
+   DO NOT change these to height:100%.
+
+   These percentage values are what preserve the
+   decorative frame on mobile.
+   ========================================================= */
+
+.widget {
+
+    position: absolute;
+
+    left: 5.873%;
+    right: 5.873%;
+
+    top: 8.054%;
+    bottom: 8.054%;
+
+    width: auto;
+    height: auto;
+
+    background: var(--forest);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+
+.screen {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 24px 27px 18px;
+
+    background: var(--forest);
+
+    border-radius: inherit;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateX(8px);
+
+    transition:
+        opacity .2s ease,
+        transform .2s ease;
+}
+
+.screen.active {
+
+    opacity: 1;
+    pointer-events: auto;
+
+    transform: translateX(0);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+.header-icon {
+
+    font-size: 15px;
+
+    line-height: 1;
+
+    margin-bottom: 5px;
+}
+
+.title {
+
+    margin: 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 23px;
+
+    font-weight: 400;
+
+    line-height: 1.05;
+
+    letter-spacing: -.025em;
+
+    color: var(--cream);
+}
+
+.subtitle {
+
+    margin: 5px 0 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 9px;
+
+    line-height: 1.2;
+
+    font-style: italic;
+
+    color: var(--cream-muted);
+}
+
+
+/* =========================================================
+   FORM AREA
+   ========================================================= */
+
+.form-area {
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top: 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   FIELD
+   ========================================================= */
+
+.field {
+
+    width: 100%;
+
+    flex-shrink: 0;
+}
+
+.field-label {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 7px;
+
+    font-weight: 700;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+
+    color: var(--cream);
+}
+
+.field-input,
+.field-select {
+
+    width: 100%;
+
+    height: 31px;
+
+    padding: 0 11px;
+
+    border:
+        1px solid
+        rgba(242,235,221,.14);
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background: var(--forest-2);
+
+    color: var(--cream);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 10px;
+
+    transition:
+        border-color .15s ease,
+        background .15s ease;
+}
+
+.field-input::placeholder {
+
+    color:
+        rgba(242,235,221,.38);
+}
+
+.field-input:focus,
+.field-select:focus {
+
+    border-color:
+        rgba(201,164,92,.55);
+
+    background:
+        var(--forest-3);
+}
+
+.field-select {
+
+    cursor: pointer;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+        linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+
+    background-position:
+        calc(100% - 13px) 13px,
+        calc(100% - 9px) 13px;
+
+    background-size:
+        4px 4px,
+        4px 4px;
+
+    background-repeat: no-repeat;
+}
+
+.field-select option {
+
+    background: var(--forest);
+
+    color: var(--cream);
+}
+
+
+/* =========================================================
+   TWO COLUMN FIELDS
+   ========================================================= */
+
+.field-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+}
+
+
+/* =========================================================
+   YES / NO BUTTONS
+   ========================================================= */
+
+.choice-group {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 7px;
+}
+
+.choice-button {
+
+    height: 31px;
+
+    border:
+        1px solid
+        rgba(242,235,221,.14);
+
+    border-radius: 7px;
+
+    background:
+        var(--forest-2);
+
+    color:
+        var(--cream-muted);
+
+    font-size: 9px;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        border-color .15s ease,
+        color .15s ease;
+}
+
+.choice-button:hover {
+
+    border-color:
+        rgba(201,164,92,.42);
+
+    color:
+        var(--cream);
+}
+
+.choice-button.selected {
+
+    background:
+        var(--sage-soft);
+
+    border-color:
+        var(--sage);
+
+    color:
+        var(--cream);
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.validation {
+
+    min-height: 11px;
+
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    text-align: center;
+
+    font-size: 7px;
+
+    color: var(--danger);
+
+    opacity: 0;
+
+    transition: opacity .15s ease;
+}
+
+.validation.show {
+
+    opacity: 1;
+}
+
+
+/* =========================================================
+   MAIN GOLD BUTTON
+   ========================================================= */
+
+.primary-button {
+
+    width: 100%;
+
+    height: 34px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background:
+        var(--gold);
+
+    color:
+        #10281B;
+
+    font-size: 8.5px;
+
+    font-weight: 700;
+
+    letter-spacing: .10em;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        transform .12s ease;
+}
+
+.primary-button:hover {
+
+    background:
+        var(--gold-light);
+}
+
+.primary-button:active {
+
+    transform:
+        scale(.99);
+}
+
+
+/* =========================================================
+   RESULT SCREEN
+   ========================================================= */
+
+.result-screen {
+
+    text-align: center;
+
+    padding:
+        22px
+        27px
+        18px;
+}
+
+.result-kicker {
+
+    margin: 0 0 5px;
+
+    font-size: 7px;
+
+    font-weight: 700;
+
+    letter-spacing: .15em;
+
+    text-transform: uppercase;
+
+    color: var(--gold);
+}
+
+.result-title {
+
+    margin: 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 25px;
+
+    line-height: 1;
+
+    font-weight: 400;
+
+    color: var(--cream);
+}
+
+.result-icon {
+
+    font-size: 17px;
+
+    margin-bottom: 6px;
+}
+
+
+/* =========================================================
+   RESULT BADGE
+   ========================================================= */
+
+.result-badge {
+
+    display: inline-block;
+
+    margin-top: 8px;
+
+    padding:
+        5px
+        12px;
+
+    border:
+        1px solid
+        rgba(120,147,111,.38);
+
+    border-radius: 20px;
+
+    background:
+        rgba(120,147,111,.13);
+
+    color:
+        #AABD9F;
+
+    font-size: 7px;
+
+    font-weight: 700;
+
+    letter-spacing: .10em;
+}
+
+
+/* =========================================================
+   RESULT CONTENT
+   ========================================================= */
+
+.result-content {
+
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding:
+        8px
+        0;
+}
+
+
+/* Main personalized statement */
+
+.result-message {
+
+    width: 390px;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    color: var(--cream);
+}
+
+
+/* Supporting explanation */
+
+.result-reason {
+
+    width: 360px;
+
+    max-width: 100%;
+
+    margin:
+        10px
+        0
+        0;
+
+    font-size: 8px;
+
+    line-height: 1.45;
+
+    color: var(--cream-muted);
+}
+
+
+/* =========================================================
+   SCORE DETAILS
+   ========================================================= */
+
+.score-summary {
+
+    width: 360px;
+
+    max-width: 100%;
+
+    margin-top: 12px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 6px;
+}
+
+.score-pill {
+
+    padding:
+        5px
+        8px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 6px;
+
+    background:
+        rgba(22,61,43,.65);
+
+    font-size: 6.5px;
+
+    color:
+        var(--cream-muted);
+}
+
+.score-pill strong {
+
+    color:
+        var(--cream);
+}
+
+
+/* =========================================================
+   WAIT MESSAGE
+   ========================================================= */
+
+.wait-tip {
+
+    margin-top: 8px;
+
+    font-size: 7px;
+
+    color: var(--gold);
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+.reset-button {
+
+    width: 100%;
+
+    height: 31px;
+
+    flex-shrink: 0;
+
+    border:
+        1px solid
+        rgba(242,235,221,.14);
+
+    border-radius: 7px;
+
+    background:
+        var(--forest-2);
+
+    color:
+        var(--cream-muted);
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: .10em;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        color .15s ease,
+        border-color .15s ease;
+}
+
+.reset-button:hover {
+
+    background:
+        var(--sage-soft);
+
+    border-color:
+        var(--sage);
+
+    color:
+        var(--cream);
+}
+
+
+/* =========================================================
+   MOBILE SCALING
+
+   The composition itself does NOT change geometry.
+   It simply scales down.
+
+   The outer frame remains intact.
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .screen {
+
+        padding:
+            14px
+            16px
+            11px;
+    }
+
+
+    .title {
+
+        font-size: 17px;
+    }
+
+
+    .header-icon {
+
+        font-size: 11px;
+
+        margin-bottom: 3px;
+    }
+
+
+    .subtitle {
+
+        font-size: 7px;
+
+        margin-top: 3px;
+    }
+
+
+    .form-area {
+
+        margin-top: 9px;
+
+        gap: 6px;
+    }
+
+
+    .field-label {
+
+        margin-bottom: 3px;
+
+        font-size: 5.5px;
+    }
+
+
+    .field-input,
+    .field-select {
+
+        height: 25px;
+
+        padding:
+            0
+            8px;
+
+        border-radius: 6px;
+
+        font-size: 7.5px;
+    }
+
+
+    .field-grid {
+
+        gap: 7px;
+    }
+
+
+    .choice-group {
+
+        gap: 5px;
+    }
+
+
+    .choice-button {
+
+        height: 25px;
+
+        border-radius: 6px;
+
+        font-size: 7px;
+    }
+
+
+    .validation {
+
+        min-height: 8px;
+
+        font-size: 5.5px;
+    }
+
+
+    .primary-button {
+
+        height: 27px;
+
+        border-radius: 6px;
+
+        font-size: 6.8px;
+    }
+
+
+    /* RESULT */
+
+    .result-screen {
+
+        padding:
+            14px
+            16px
+            11px;
+    }
+
+
+    .result-icon {
+
+        font-size: 12px;
+
+        margin-bottom: 4px;
+    }
+
+
+    .result-kicker {
+
+        font-size: 5.5px;
+
+        margin-bottom: 4px;
+    }
+
+
+    .result-title {
+
+        font-size: 18px;
+    }
+
+
+    .result-badge {
+
+        margin-top: 5px;
+
+        padding:
+            3px
+            8px;
+
+        font-size: 5.5px;
+    }
+
+
+    .result-message {
+
+        font-size: 9px;
+
+        line-height: 1.35;
+    }
+
+
+    .result-reason {
+
+        margin-top: 6px;
+
+        font-size: 6px;
+
+        line-height: 1.4;
+    }
+
+
+    .score-summary {
+
+        margin-top: 7px;
+
+        gap: 3px;
+    }
+
+
+    .score-pill {
+
+        padding:
+            3px
+            5px;
+
+        font-size: 4.8px;
+    }
+
+
+    .wait-tip {
+
+        margin-top: 5px;
+
+        font-size: 5.5px;
+    }
+
+
+    .reset-button {
+
+        height: 25px;
+
+        font-size: 6.5px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .screen {
+
+        padding:
+            11px
+            12px
+            9px;
+    }
+
+
+    .title {
+
+        font-size: 15px;
+    }
+
+
+    .subtitle {
+
+        font-size: 6px;
+    }
+
+
+    .form-area {
+
+        margin-top: 7px;
+
+        gap: 4px;
+    }
+
+
+    .field-label {
+
+        font-size: 5px;
+
+        margin-bottom: 2px;
+    }
+
+
+    .field-input,
+    .field-select {
+
+        height: 22px;
+
+        font-size: 6.5px;
+    }
+
+
+    .choice-button {
+
+        height: 22px;
+
+        font-size: 6.2px;
+    }
+
+
+    .primary-button {
+
+        height: 24px;
+
+        font-size: 6px;
+    }
+
+
+    .result-title {
+
+        font-size: 16px;
+    }
+
+
+    .result-message {
+
+        font-size: 8px;
+    }
+
+
+    .result-reason {
+
+        font-size: 5.5px;
+    }
+
+
+    .score-pill {
+
+        font-size: 4.3px;
+
+        padding:
+            3px
+            4px;
+    }
+
+
+    .reset-button {
+
+        height: 23px;
+
+        font-size: 5.8px;
+    }
+
+}
+
+</style>
 </head>
+
+
 <body>
 
-    <div class="widget-outer-container">
-        <div class="widget-inner">
-            
-            <!-- Header -->
-            <div class="widget-header">
-                <h1 class="widget-title">🛍️ Do I Really Need This?</h1>
-                <p class="widget-subtitle">A quick reality check before you buy.</p>
-            </div>
 
-            <!-- Scrollable Input / Result Area -->
-            <div class="widget-scroll-area">
-                
-                <!-- Input Form View -->
-                <div id="formView" class="form-group" style="gap: 7px;">
-                    <div class="form-group">
-                        <label class="form-label">WHAT ARE YOU CONSIDERING?</label>
-                        <input type="text" id="itemName" class="form-input" placeholder="e.g. New headphones">
-                    </div>
+<!-- =========================================================
+     COMPLETE 613 × 447 VISUAL UNIT
+     ========================================================= -->
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label class="form-label">PRICE</label>
-                            <input type="text" id="itemPrice" class="form-input" placeholder="e.g. $180">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">SIMILAR ITEM OWNED?</label>
-                            <div class="pill-options" data-group="similar">
-                                <button type="button" class="option-pill" data-value="Yes">Yes</button>
-                                <button type="button" class="option-pill active" data-value="No">No</button>
-                            </div>
-                        </div>
-                    </div>
+<div class="composition">
 
-                    <div class="form-group">
-                        <label class="form-label">HOW OFTEN WILL YOU USE IT?</label>
-                        <div class="pill-options" data-group="frequency">
-                            <button type="button" class="option-pill active" data-value="Daily">Daily</button>
-                            <button type="button" class="option-pill" data-value="Weekly">Weekly</button>
-                            <button type="button" class="option-pill" data-value="Monthly">Monthly</button>
-                            <button type="button" class="option-pill" data-value="Rarely">Rarely</button>
-                        </div>
-                    </div>
 
-                    <div class="form-group">
-                        <label class="form-label">HOW LONG HAVE YOU WANTED IT?</label>
-                        <div class="pill-options" data-group="duration">
-                            <button type="button" class="option-pill" data-value="Short">Under 2 wks</button>
-                            <button type="button" class="option-pill active" data-value="Medium">1–3 mos</button>
-                            <button type="button" class="option-pill" data-value="Long">6+ mos</button>
-                        </div>
-                    </div>
+    <!-- =====================================================
+         FOREST GREEN INTERACTIVE WIDGET
+         ===================================================== -->
+
+    <div class="widget">
+
+
+        <!-- =================================================
+             INITIAL / INPUT SCREEN
+             ================================================= -->
+
+        <section
+            class="screen active"
+            id="inputScreen"
+        >
+
+            <div class="header">
+
+                <div class="header-icon">
+                    🛍️
                 </div>
 
-                <!-- Result View State -->
-                <div id="resultView" class="result-state">
-                    <div class="result-badge">RESULT</div>
-                    <div id="resultHeadline" class="result-headline">WORTH CONSIDERING ✨</div>
-                    <div id="resultReason" class="result-reason">You've wanted this for a while and expect to use it frequently.</div>
-                    <div id="resultSubline" class="result-subline">It sounds like a purchase you'll actually get value from.</div>
-                    <button id="resetBtn" class="btn-reset">RESET ↻</button>
+                <h1 class="title">
+                    Do I Really Need This?
+                </h1>
+
+                <p class="subtitle">
+                    A quick reality check before you buy.
+                </p>
+
+            </div>
+
+
+            <div
+                class="form-area"
+                id="formArea"
+            >
+
+
+                <!-- ITEM -->
+
+                <div class="field">
+
+                    <label
+                        class="field-label"
+                        for="itemName"
+                    >
+                        What are you considering buying?
+                    </label>
+
+                    <input
+                        id="itemName"
+                        class="field-input"
+                        type="text"
+                        placeholder="New headphones"
+                        maxlength="80"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- PRICE -->
+
+                <div class="field">
+
+                    <label
+                        class="field-label"
+                        for="price"
+                    >
+                        Price
+                    </label>
+
+                    <input
+                        id="price"
+                        class="field-input"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        placeholder="180"
+                        inputmode="decimal"
+                    >
+
+                </div>
+
+
+                <!-- USE FREQUENCY -->
+
+                <div class="field-grid">
+
+
+                    <div class="field">
+
+                        <label
+                            class="field-label"
+                            for="frequency"
+                        >
+                            How often will you use it?
+                        </label>
+
+                        <select
+                            id="frequency"
+                            class="field-select"
+                        >
+
+                            <option value="">
+                                Select frequency
+                            </option>
+
+                            <option value="daily">
+                                Daily
+                            </option>
+
+                            <option value="several">
+                                Several times a week
+                            </option>
+
+                            <option value="weekly">
+                                Weekly
+                            </option>
+
+                            <option value="monthly">
+                                A few times a month
+                            </option>
+
+                            <option value="rarely">
+                                Rarely
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- WANT DURATION -->
+
+                    <div class="field">
+
+                        <label
+                            class="field-label"
+                            for="wanted"
+                        >
+                            How long have you wanted it?
+                        </label>
+
+                        <select
+                            id="wanted"
+                            class="field-select"
+                        >
+
+                            <option value="">
+                                Select timeframe
+                            </option>
+
+                            <option value="week">
+                                Less than a week
+                            </option>
+
+                            <option value="weeks">
+                                1–4 weeks
+                            </option>
+
+                            <option value="months1">
+                                1–3 months
+                            </option>
+
+                            <option value="months3">
+                                3–6 months
+                            </option>
+
+                            <option value="months6">
+                                6+ months
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SIMILAR ITEM -->
+
+                <div class="field">
+
+                    <label class="field-label">
+                        Do you already own something similar?
+                    </label>
+
+                    <div
+                        class="choice-group"
+                        id="similarChoice"
+                    >
+
+                        <button
+                            type="button"
+                            class="choice-button"
+                            data-value="yes"
+                        >
+                            Yes
+                        </button>
+
+                        <button
+                            type="button"
+                            class="choice-button"
+                            data-value="no"
+                        >
+                            No
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- VALIDATION -->
+
+            <div
+                class="validation"
+                id="validation"
+            >
+                Almost there — fill in the details above.
+            </div>
+
+
+            <!-- DECIDE -->
+
+            <button
+                type="button"
+                class="primary-button"
+                id="decideButton"
+            >
+                Decide For Me ✨
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             RESULT SCREEN
+             ================================================= -->
+
+        <section
+            class="screen result-screen"
+            id="resultScreen"
+        >
+
+            <div class="header">
+
+                <div
+                    class="result-icon"
+                    id="resultIcon"
+                >
+                    ✨
+                </div>
+
+                <p class="result-kicker">
+                    RESULT
+                </p>
+
+                <h1
+                    class="result-title"
+                    id="resultTitle"
+                >
+                    WORTH CONSIDERING
+                </h1>
+
+                <div
+                    class="result-badge"
+                    id="resultBadge"
+                >
+                    INTENTIONAL PURCHASE
                 </div>
 
             </div>
 
-            <!-- Footer Action -->
-            <div class="widget-footer" id="widgetFooter">
-                <div id="errorMsg" class="error-message">Almost there — tell me what you're buying first.</div>
-                <button id="decideBtn" class="btn-main">DECIDE FOR ME ✨</button>
+
+            <div class="result-content">
+
+                <p
+                    class="result-message"
+                    id="resultMessage"
+                ></p>
+
+
+                <p
+                    class="result-reason"
+                    id="resultReason"
+                ></p>
+
+
+                <div
+                    class="score-summary"
+                    id="scoreSummary"
+                ></div>
+
+
+                <div
+                    class="wait-tip"
+                    id="waitTip"
+                ></div>
+
             </div>
 
-        </div>
+
+            <button
+                type="button"
+                class="reset-button"
+                id="resetButton"
+            >
+                Reset ↻
+            </button>
+
+        </section>
+
+
     </div>
 
-    <script>
-        // State management for selections
-        const selections = {
-            similar: 'No',
-            frequency: 'Daily',
-            duration: 'Medium'
+</div>
+
+
+<script>
+
+/* =========================================================
+   ELEMENTS
+   ========================================================= */
+
+const inputScreen =
+    document.getElementById("inputScreen");
+
+const resultScreen =
+    document.getElementById("resultScreen");
+
+const itemName =
+    document.getElementById("itemName");
+
+const price =
+    document.getElementById("price");
+
+const frequency =
+    document.getElementById("frequency");
+
+const wanted =
+    document.getElementById("wanted");
+
+const similarChoice =
+    document.getElementById("similarChoice");
+
+const validation =
+    document.getElementById("validation");
+
+const decideButton =
+    document.getElementById("decideButton");
+
+const resetButton =
+    document.getElementById("resetButton");
+
+const resultIcon =
+    document.getElementById("resultIcon");
+
+const resultTitle =
+    document.getElementById("resultTitle");
+
+const resultBadge =
+    document.getElementById("resultBadge");
+
+const resultMessage =
+    document.getElementById("resultMessage");
+
+const resultReason =
+    document.getElementById("resultReason");
+
+const scoreSummary =
+    document.getElementById("scoreSummary");
+
+const waitTip =
+    document.getElementById("waitTip");
+
+
+/* =========================================================
+   STATE
+   ========================================================= */
+
+let similarValue = "";
+
+
+/* =========================================================
+   YES / NO SELECTION
+   ========================================================= */
+
+document
+    .querySelectorAll(
+        "#similarChoice .choice-button"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                similarValue =
+                    button.dataset.value;
+
+
+                document
+                    .querySelectorAll(
+                        "#similarChoice .choice-button"
+                    )
+                    .forEach(other => {
+
+                        other.classList.remove(
+                            "selected"
+                        );
+
+                    });
+
+
+                button.classList.add(
+                    "selected"
+                );
+
+
+                validation.classList.remove(
+                    "show"
+                );
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   CLEAR VALIDATION ON INPUT
+   ========================================================= */
+
+[
+    itemName,
+    price,
+    frequency,
+    wanted
+].forEach(element => {
+
+    element.addEventListener(
+        "input",
+        () => {
+
+            validation.classList.remove(
+                "show"
+            );
+
+        }
+    );
+
+
+    element.addEventListener(
+        "change",
+        () => {
+
+            validation.classList.remove(
+                "show"
+            );
+
+        }
+    );
+
+});
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+function validate() {
+
+    if (!itemName.value.trim()) {
+
+        validation.textContent =
+            "Almost there — tell me what you're buying first.";
+
+        validation.classList.add(
+            "show"
+        );
+
+        itemName.focus();
+
+        return false;
+    }
+
+
+    if (
+        price.value === "" ||
+        Number(price.value) < 0
+    ) {
+
+        validation.textContent =
+            "Add the price so I can factor it in.";
+
+        validation.classList.add(
+            "show"
+        );
+
+        price.focus();
+
+        return false;
+    }
+
+
+    if (!frequency.value) {
+
+        validation.textContent =
+            "Tell me how often you think you'll use it.";
+
+        validation.classList.add(
+            "show"
+        );
+
+        frequency.focus();
+
+        return false;
+    }
+
+
+    if (!similarValue) {
+
+        validation.textContent =
+            "Tell me whether you already own something similar.";
+
+        validation.classList.add(
+            "show"
+        );
+
+        return false;
+    }
+
+
+    if (!wanted.value) {
+
+        validation.textContent =
+            "Tell me how long you've wanted it.";
+
+        validation.classList.add(
+            "show"
+        );
+
+        wanted.focus();
+
+        return false;
+    }
+
+
+    validation.classList.remove(
+        "show"
+    );
+
+    return true;
+}
+
+
+/* =========================================================
+   SCORE COMPONENTS
+   ========================================================= */
+
+
+/*
+   FREQUENCY
+
+   Daily              +4
+   Several/week       +3
+   Weekly             +2
+   Monthly            +1
+   Rarely             -2
+*/
+
+const frequencyScores = {
+
+    daily: 4,
+
+    several: 3,
+
+    weekly: 2,
+
+    monthly: 1,
+
+    rarely: -2
+
+};
+
+
+/*
+   WANT DURATION
+
+   Less than week     -3
+   1–4 weeks          -1
+   1–3 months         +1
+   3–6 months         +2
+   6+ months          +3
+*/
+
+const wantedScores = {
+
+    week: -3,
+
+    weeks: -1,
+
+    months1: 1,
+
+    months3: 2,
+
+    months6: 3
+
+};
+
+
+/*
+   SIMILAR ITEM
+
+   No      +3
+   Yes     -3
+*/
+
+const similarScores = {
+
+    no: 3,
+
+    yes: -3
+
+};
+
+
+/*
+   PRICE
+
+   Price is intentionally NOT tied to income.
+
+   Instead it becomes more significant as a purchase
+   gets expensive, while frequent use can offset that
+   concern.
+
+   0–50       +1
+   51–150      0
+   151–300    -1
+   301–500    -2
+   500+       -3
+*/
+
+function getPriceScore(value) {
+
+    if (value <= 50) {
+
+        return 1;
+
+    }
+
+    if (value <= 150) {
+
+        return 0;
+
+    }
+
+    if (value <= 300) {
+
+        return -1;
+
+    }
+
+    if (value <= 500) {
+
+        return -2;
+
+    }
+
+    return -3;
+}
+
+
+/* =========================================================
+   FREQUENCY TEXT
+   ========================================================= */
+
+function frequencyText(value) {
+
+    const text = {
+
+        daily:
+            "daily",
+
+        several:
+            "several times a week",
+
+        weekly:
+            "weekly",
+
+        monthly:
+            "a few times a month",
+
+        rarely:
+            "rarely"
+
+    };
+
+    return text[value];
+}
+
+
+/* =========================================================
+   WANT TEXT
+   ========================================================= */
+
+function wantedText(value) {
+
+    const text = {
+
+        week:
+            "less than a week",
+
+        weeks:
+            "1–4 weeks",
+
+        months1:
+            "1–3 months",
+
+        months3:
+            "3–6 months",
+
+        months6:
+            "6+ months"
+
+    };
+
+    return text[value];
+}
+
+
+/* =========================================================
+   DECISION
+   ========================================================= */
+
+function makeDecision() {
+
+    const name =
+        itemName.value.trim();
+
+    const priceValue =
+        Number(price.value);
+
+
+    const frequencyScore =
+        frequencyScores[
+            frequency.value
+        ];
+
+    const wantedScore =
+        wantedScores[
+            wanted.value
+        ];
+
+    const similarScore =
+        similarScores[
+            similarValue
+        ];
+
+    const priceScore =
+        getPriceScore(
+            priceValue
+        );
+
+
+    /*
+       Total range:
+
+       Frequency       -2 to +4
+       Want duration   -3 to +3
+       Similar         -3 to +3
+       Price           -3 to +1
+
+       Minimum: -11
+       Maximum: +11
+    */
+
+    let score =
+        frequencyScore +
+        wantedScore +
+        similarScore +
+        priceScore;
+
+
+    /*
+       Extra value signal:
+
+       If something is both frequently used AND
+       has been wanted for a long time, give it
+       a small intentionality bonus.
+    */
+
+    if (
+        frequencyScore >= 3 &&
+        wantedScore >= 2
+    ) {
+
+        score += 1;
+
+    }
+
+
+    /*
+       Strong redundancy penalty.
+
+       If they already own something similar AND
+       use case is low, this should be a strong
+       warning regardless of the other answers.
+    */
+
+    if (
+        similarValue === "yes" &&
+        frequencyScore <= 1
+    ) {
+
+        score -= 2;
+
+    }
+
+
+    return {
+
+        name,
+
+        priceValue,
+
+        frequencyScore,
+
+        wantedScore,
+
+        similarScore,
+
+        priceScore,
+
+        score,
+
+        frequency:
+            frequency.value,
+
+        wanted:
+            wanted.value,
+
+        similar:
+            similarValue
+
+    };
+
+}
+
+
+/* =========================================================
+   RESULT CATEGORY
+   ========================================================= */
+
+function getCategory(data) {
+
+    /*
+       Clear intentional purchase
+    */
+
+    if (
+        data.score >= 5
+    ) {
+
+        return {
+
+            title:
+                "WORTH CONSIDERING",
+
+            icon:
+                "🟢",
+
+            badge:
+                "INTENTIONAL PURCHASE"
+
         };
 
-        // Handle pill selection clicks
-        document.querySelectorAll('.pill-options').forEach(groupContainer => {
-            const groupName = groupContainer.dataset.group;
-            groupContainer.querySelectorAll('.option-pill').forEach(pill => {
-                pill.addEventListener('click', () => {
-                    groupContainer.querySelectorAll('.option-pill').forEach(p => p.classList.remove('active'));
-                    pill.classList.add('active');
-                    selections[groupName] = pill.dataset.value;
-                    document.getElementById('errorMsg').classList.remove('visible');
-                });
+    }
+
+
+    /*
+       Strong impulse / redundancy
+    */
+
+    if (
+        data.score <= 0
+    ) {
+
+        return {
+
+            title:
+                "SKIP FOR NOW",
+
+            icon:
+                "🔴",
+
+            badge:
+                "PROBABLY NOT NECESSARY"
+
+        };
+
+    }
+
+
+    /*
+       Middle ground
+    */
+
+    return {
+
+        title:
+            "PAUSE",
+
+        icon:
+            "🟡",
+
+        badge:
+            "GIVE IT A LITTLE MORE TIME"
+
+    };
+
+}
+
+
+/* =========================================================
+   PERSONALIZED MESSAGE
+   ========================================================= */
+
+function buildMessage(data, category) {
+
+    const name =
+        data.name;
+
+
+    const frequency =
+        frequencyText(
+            data.frequency
+        );
+
+
+    const wanted =
+        wantedText(
+            data.wanted
+        );
+
+
+    /* -----------------------------------------
+       WORTH CONSIDERING
+       ----------------------------------------- */
+
+    if (
+        category.title ===
+        "WORTH CONSIDERING"
+    ) {
+
+        if (
+            data.similar === "no" &&
+            data.frequencyScore >= 3
+        ) {
+
+            return (
+                `You've wanted ${name} for ${wanted} ` +
+                `and expect to use it ${frequency}.`
+            );
+
+        }
+
+
+        if (
+            data.wantedScore >= 2 &&
+            data.similar === "no"
+        ) {
+
+            return (
+                `${name} has stayed on your mind for ${wanted}, ` +
+                `and you don't already own something similar.`
+            );
+
+        }
+
+
+        return (
+            `${name} looks like something you'll actually ` +
+            `use rather than a passing impulse.`
+        );
+
+    }
+
+
+    /* -----------------------------------------
+       PAUSE
+       ----------------------------------------- */
+
+    if (
+        category.title ===
+        "PAUSE"
+    ) {
+
+        if (
+            data.wantedScore <= 0 &&
+            data.frequencyScore >= 2
+        ) {
+
+            return (
+                `You may use ${name} often, but you've only ` +
+                `wanted it for ${wanted}.`
+            );
+
+        }
+
+
+        if (
+            data.priceScore <= -1 &&
+            data.wantedScore <= 1
+        ) {
+
+            return (
+                `${name} is a meaningful spend, and the desire ` +
+                `hasn't had much time to prove itself.`
+            );
+
+        }
+
+
+        return (
+            `${name} has some potential, but a little more ` +
+            `distance could make the decision clearer.`
+        );
+
+    }
+
+
+    /* -----------------------------------------
+       SKIP
+       ----------------------------------------- */
+
+    if (
+        data.similar === "yes" &&
+        data.frequencyScore <= 1
+    ) {
+
+        return (
+            `You already own something similar to ${name} ` +
+            `and don't expect to use this one very often.`
+        );
+
+    }
+
+
+    if (
+        data.wantedScore <= -1 &&
+        data.frequencyScore <= 1
+    ) {
+
+        return (
+            `You've only wanted ${name} for ${wanted} ` +
+            `and don't expect to use it very often.`
+        );
+
+    }
+
+
+    if (
+        data.priceScore <= -2
+    ) {
+
+        return (
+            `${name} is relatively expensive without enough ` +
+            `evidence yet that you'll get frequent use from it.`
+        );
+
+    }
+
+
+    return (
+        `${name} doesn't currently have enough strong reasons ` +
+        `to justify making the purchase.`
+    );
+
+}
+
+
+/* =========================================================
+   SUPPORTING REASON
+   ========================================================= */
+
+function buildReason(data, category) {
+
+    const reasons = [];
+
+
+    if (
+        data.frequencyScore >= 3
+    ) {
+
+        reasons.push(
+            `frequent use`
+        );
+
+    }
+    else if (
+        data.frequencyScore <= 0
+    ) {
+
+        reasons.push(
+            `limited use`
+        );
+
+    }
+
+
+    if (
+        data.wantedScore >= 2
+    ) {
+
+        reasons.push(
+            `a lasting desire`
+        );
+
+    }
+    else if (
+        data.wantedScore <= -1
+    ) {
+
+        reasons.push(
+            `a very recent desire`
+        );
+
+    }
+
+
+    if (
+        data.similar === "no"
+    ) {
+
+        reasons.push(
+            `no obvious duplicate`
+        );
+
+    }
+    else {
+
+        reasons.push(
+            `something similar already in your life`
+        );
+
+    }
+
+
+    if (
+        category.title ===
+        "WORTH CONSIDERING"
+    ) {
+
+        return (
+            `The strongest signals are ${formatReasons(reasons)}. ` +
+            `That combination points toward a more intentional purchase.`
+        );
+
+    }
+
+
+    if (
+        category.title ===
+        "PAUSE"
+    ) {
+
+        return (
+            `The signals are mixed: ${formatReasons(reasons)}. ` +
+            `Waiting briefly can help separate genuine need from impulse.`
+        );
+
+    }
+
+
+    return (
+        `The strongest warning signs are ${formatReasons(reasons)}. ` +
+        `Right now, the purchase looks more optional than necessary.`
+    );
+
+}
+
+
+function formatReasons(reasons) {
+
+    if (
+        reasons.length === 1
+    ) {
+
+        return reasons[0];
+
+    }
+
+
+    if (
+        reasons.length === 2
+    ) {
+
+        return (
+            reasons[0] +
+            " and " +
+            reasons[1]
+        );
+
+    }
+
+
+    return (
+        reasons
+            .slice(0, -1)
+            .join(", ") +
+        ", and " +
+        reasons[reasons.length - 1]
+    );
+
+}
+
+
+/* =========================================================
+   WAIT TIP
+   ========================================================= */
+
+function getWaitTip(data, category) {
+
+    if (
+        category.title ===
+        "PAUSE"
+    ) {
+
+        return "Try waiting 48 hours before deciding.";
+
+    }
+
+
+    if (
+        category.title ===
+        "SKIP FOR NOW"
+    ) {
+
+        return "Keep it on your wishlist instead of your cart.";
+
+    }
+
+
+    if (
+        data.wanted === "months6" &&
+        data.frequencyScore >= 3
+    ) {
+
+        return "This one has earned a place on your shortlist.";
+
+    }
+
+
+    return "";
+
+}
+
+
+/* =========================================================
+   SCORE SUMMARY
+   ========================================================= */
+
+function renderScoreSummary(data) {
+
+    scoreSummary.innerHTML = "";
+
+
+    const items = [
+
+        {
+            label: "Use",
+            value: data.frequencyScore
+        },
+
+        {
+            label: "Want",
+            value: data.wantedScore
+        },
+
+        {
+            label: "Duplicate",
+            value: data.similarScore
+        },
+
+        {
+            label: "Price",
+            value: data.priceScore
+        }
+
+    ];
+
+
+    items.forEach(item => {
+
+        const pill =
+            document.createElement(
+                "div"
+            );
+
+
+        pill.className =
+            "score-pill";
+
+
+        const sign =
+            item.value > 0
+                ? "+"
+                : "";
+
+
+        pill.innerHTML =
+            `${item.label} <strong>${sign}${item.value}</strong>`;
+
+
+        scoreSummary.appendChild(
+            pill
+        );
+
+    });
+
+}
+
+
+/* =========================================================
+   SHOW RESULT
+   ========================================================= */
+
+function showResult() {
+
+    if (!validate()) {
+
+        return;
+
+    }
+
+
+    const data =
+        makeDecision();
+
+
+    const category =
+        getCategory(data);
+
+
+    resultIcon.textContent =
+        category.icon;
+
+
+    resultTitle.textContent =
+        category.title;
+
+
+    resultBadge.textContent =
+        category.badge;
+
+
+    resultMessage.textContent =
+        buildMessage(
+            data,
+            category
+        );
+
+
+    resultReason.textContent =
+        buildReason(
+            data,
+            category
+        );
+
+
+    waitTip.textContent =
+        getWaitTip(
+            data,
+            category
+        );
+
+
+    renderScoreSummary(
+        data
+    );
+
+
+    inputScreen.classList.remove(
+        "active"
+    );
+
+
+    resultScreen.classList.add(
+        "active"
+    );
+
+}
+
+
+/* =========================================================
+   DECIDE BUTTON
+   ========================================================= */
+
+decideButton.addEventListener(
+    "click",
+    showResult
+);
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+resetButton.addEventListener(
+    "click",
+    () => {
+
+        /* Clear inputs */
+
+        itemName.value =
+            "";
+
+        price.value =
+            "";
+
+        frequency.value =
+            "";
+
+        wanted.value =
+            "";
+
+
+        /* Clear Yes / No */
+
+        similarValue =
+            "";
+
+
+        document
+            .querySelectorAll(
+                "#similarChoice .choice-button"
+            )
+            .forEach(button => {
+
+                button.classList.remove(
+                    "selected"
+                );
+
             });
-        });
 
-        // DOM Elements
-        const formView = document.getElementById('formView');
-        const resultView = document.getElementById('resultView');
-        const widgetFooter = document.getElementById('widgetFooter');
-        const decideBtn = document.getElementById('decideBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const errorMsg = document.getElementById('errorMsg');
-        
-        const itemNameInput = document.getElementById('itemName');
-        const itemPriceInput = document.getElementById('itemPrice');
-        const resultHeadline = document.getElementById('resultHeadline');
-        const resultReason = document.getElementById('resultReason');
-        const resultSubline = document.getElementById('resultSubline');
 
-        // Decision Engine Logic
-        decideBtn.addEventListener('click', () => {
-            const name = itemNameInput.value.trim();
-            if (!name) {
-                errorMsg.textContent = "Almost there — tell me what you're buying first.";
-                errorMsg.classList.add('visible');
-                itemNameInput.focus();
-                return;
-            }
+        /* Clear result */
 
-            const { similar, frequency, duration } = selections;
-            
-            // Scoring algorithm (Positive vs Negative weights)
-            let score = 0;
-            if (similar === 'No') score += 2; else score -= 2;
-            if (frequency === 'Daily') score += 3;
-            else if (frequency === 'Weekly') score += 2;
-            else if (frequency === 'Monthly') score += 0;
-            else if (frequency === 'Rarely') score -= 3;
+        resultMessage.textContent =
+            "";
 
-            if (duration === 'Long') score += 3;
-            else if (duration === 'Medium') score += 1;
-            else if (duration === 'Short') score -= 2;
+        resultReason.textContent =
+            "";
 
-            // Generate personalized outcome
-            let headline, reason, subline;
+        waitTip.textContent =
+            "";
 
-            if (score >= 3) {
-                headline = "WORTH CONSIDERING ✨";
-                reason = `You've wanted "${name}" with good intent and expect steady use without redundancy.`;
-                subline = "It sounds like a purchase you'll actually get genuine value from.";
-            } else if (score >= 0) {
-                headline = "PAUSE ⏳";
-                reason = `Your timeline or usage frequency for "${name}" suggests a bit more deliberation is wise.`;
-                subline = "Try waiting 48 hours before pulling the trigger.";
-            } else {
-                headline = "SKIP FOR NOW 🛑";
-                reason = `Given that you already own something similar or plan to use "${name}" rarely, this looks like impulse friction.`;
-                subline = "Save your funds for something higher impact.";
-            }
+        scoreSummary.innerHTML =
+            "";
 
-            resultHeadline.textContent = headline;
-            resultReason.textContent = reason;
-            resultSubline.textContent = subline;
 
-            // Transition views
-            formView.style.display = 'none';
-            widgetFooter.style.display = 'none';
-            resultView.style.display = 'flex';
-        });
+        validation.classList.remove(
+            "show"
+        );
 
-        // Reset functionality
-        resetBtn.addEventListener('click', () => {
-            itemNameInput.value = '';
-            itemPriceInput.value = '';
-            
-            // Reset pills to defaults
-            selections.similar = 'No';
-            selections.frequency = 'Daily';
-            selections.duration = 'Medium';
 
-            document.querySelectorAll('.pill-options').forEach(groupContainer => {
-                const groupName = groupContainer.dataset.group;
-                groupContainer.querySelectorAll('.option-pill').forEach(pill => {
-                    if (pill.dataset.value === selections[groupName]) {
-                        pill.classList.add('active');
-                    } else {
-                        pill.classList.remove('active');
-                    }
-                });
-            });
+        /* Return to beginning */
 
-            errorMsg.classList.remove('visible');
+        resultScreen.classList.remove(
+            "active"
+        );
 
-            // Restore form view
-            resultView.style.display = 'none';
-            formView.style.display = 'flex';
-            widgetFooter.style.display = 'flex';
-        });
-    </script>
+        inputScreen.classList.add(
+            "active"
+        );
+
+
+        /* Put cursor back in first field */
+
+        setTimeout(
+            () => {
+
+                itemName.focus();
+
+            },
+            220
+        );
+
+    }
+);
+
+
+/* =========================================================
+   ENTER KEY SUPPORT
+   ========================================================= */
+
+itemName.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Enter"
+        ) {
+
+            decideButton.click();
+
+        }
+
+    }
+);
+
+
+price.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Enter"
+        ) {
+
+            decideButton.click();
+
+        }
+
+    }
+);
+
+</script>
+
 </body>
 </html>
