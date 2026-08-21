@@ -2,10 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0,
-               maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Do I Really Need This?</title>
 
@@ -17,19 +14,18 @@
 
 :root {
     --forest: #0D3022;
-    --forest-2: #123A2A;
-    --forest-3: #163F2E;
+    --forest-2: #163D2B;
+    --forest-3: #194532;
 
     --cream: #F2EBDD;
     --cream-muted: #C9C1B2;
 
     --sage: #78936F;
-    --sage-soft: rgba(120,147,111,.16);
 
     --gold: #C9A45C;
     --gold-light: #D8B875;
 
-    --border: rgba(242,235,221,.13);
+    --border: rgba(242,235,221,.14);
 
     --danger: #D89A7C;
 }
@@ -80,7 +76,10 @@ body {
 
 
 /* =========================================================
-   OUTER COMPOSITION
+   OUTER 613 × 447 COMPOSITION
+
+   THIS IS THE DESKTOP BASE.
+   DO NOT CHANGE THESE DIMENSIONS.
 ========================================================= */
 
 .composition {
@@ -91,8 +90,6 @@ body {
     max-width: 613px;
 
     aspect-ratio: 613 / 447;
-
-    height: auto;
 
     flex: 0 0 auto;
 
@@ -109,7 +106,13 @@ body {
 
 
 /* =========================================================
-   FOREST GREEN WIDGET
+   INNER FOREST GREEN WIDGET
+
+   541 × 375 approximately
+
+   Percentage positioning is intentional.
+   This is the trick that keeps the beige frame visible
+   when Notion scales the embed.
 ========================================================= */
 
 .widget {
@@ -152,7 +155,6 @@ body {
     border-radius: inherit;
 
     display: flex;
-
     flex-direction: column;
 
     overflow: hidden;
@@ -183,7 +185,9 @@ body {
 ========================================================= */
 
 .header {
+
     text-align: center;
+
     flex-shrink: 0;
 }
 
@@ -370,7 +374,7 @@ body {
 
 
 /* =========================================================
-   TWO COLUMN
+   TWO COLUMN FIELDS
 ========================================================= */
 
 .field-grid {
@@ -434,7 +438,7 @@ body {
 .choice-button.selected {
 
     background:
-        var(--sage-soft);
+        rgba(120,147,111,.16);
 
     border-color:
         var(--sage);
@@ -510,10 +514,12 @@ body {
 }
 
 .primary-button:hover {
+
     background: var(--gold-light);
 }
 
 .primary-button:active {
+
     transform: scale(.99);
 }
 
@@ -681,6 +687,7 @@ body {
 }
 
 .score-pill strong {
+
     color: var(--cream);
 }
 
@@ -734,7 +741,7 @@ body {
 .reset-button:hover {
 
     background:
-        var(--sage-soft);
+        rgba(120,147,111,.16);
 
     border-color:
         var(--sage);
@@ -745,35 +752,26 @@ body {
 
 
 /* =========================================================
-   NOTION MOBILE
+   =========================================================
+   MOBILE / TOUCH DEVICES ONLY
+   =========================================================
+
    IMPORTANT:
-   USE 900px, NOT 613px.
+   There is NO max-width breakpoint here.
+
+   This means desktop is completely untouched.
+
+   Notion/iPhone will trigger these rules through the
+   pointer/coarse media query.
 ========================================================= */
 
-@media (max-width: 900px) {
-
-    html,
-    body {
-
-        width: 100%;
-        height: 100%;
-
-        overflow: hidden;
-    }
-
-
-    body {
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-    }
-
+@media (hover: none) and (pointer: coarse) {
 
     /*
-       Keep the whole visual unit proportional.
+       The outer composition keeps the SAME
+       613 : 447 aspect ratio.
+
+       This is critical for the beige frame.
     */
 
     .composition {
@@ -784,8 +782,6 @@ body {
 
         aspect-ratio: 613 / 447;
 
-        flex: 0 0 auto;
-
         background-size: 100% 100%;
 
         overflow: hidden;
@@ -793,7 +789,9 @@ body {
 
 
     /*
-       Same beige frame relationship.
+       DO NOT use height:100%.
+
+       Keep the percentage positioning.
     */
 
     .widget {
@@ -809,7 +807,8 @@ body {
 
 
     /*
-       Slightly more compact, but NOT cramped.
+       Slightly reduce internal spacing so the entire
+       form can fit naturally when the composition scales.
     */
 
     .screen {
@@ -853,14 +852,10 @@ body {
 
         /*
            IMPORTANT:
-           Do not clip the last field.
+           Don't hide the final form elements.
         */
 
         overflow: visible;
-
-        flex: 1;
-
-        min-height: 0;
     }
 
 
@@ -942,7 +937,7 @@ body {
 
 
     /* =====================================================
-       RESULT MOBILE
+       MOBILE RESULT
     ===================================================== */
 
     .result-screen {
@@ -1043,15 +1038,16 @@ body {
 
 
 /* =========================================================
-   VERY SMALL NOTION MOBILE
+   EXTRA SMALL TOUCH DEVICES
 ========================================================= */
 
-@media (max-width: 500px) {
+@media (hover: none) and (pointer: coarse)
+       and (max-height: 700px) {
 
     .screen {
 
         padding:
-            15px
+            14px
             16px
             11px;
     }
@@ -1071,7 +1067,7 @@ body {
 
     .form-area {
 
-        margin-top: 9px;
+        margin-top: 8px;
 
         gap: 5px;
     }
@@ -1117,7 +1113,9 @@ body {
 
 <body>
 
+
 <div class="composition">
+
 
 <div class="widget">
 
@@ -1130,6 +1128,7 @@ body {
     class="screen active"
     id="inputScreen"
 >
+
 
 <div class="header">
 
@@ -1339,6 +1338,7 @@ Almost there — fill in the details above.
 Decide For Me ✨
 </button>
 
+
 </section>
 
 
@@ -1350,6 +1350,7 @@ Decide For Me ✨
     class="screen result-screen"
     id="resultScreen"
 >
+
 
 <div class="header">
 
@@ -1413,6 +1414,7 @@ INTENTIONAL PURCHASE
 >
 Reset ↻
 </button>
+
 
 </section>
 
@@ -1489,35 +1491,35 @@ document
 )
 .forEach(button => {
 
-button.addEventListener(
-    "click",
-    () => {
+    button.addEventListener(
+        "click",
+        () => {
 
-        similarValue =
-            button.dataset.value;
+            similarValue =
+                button.dataset.value;
 
-        document
-        .querySelectorAll(
-            "#similarChoice .choice-button"
-        )
-        .forEach(other => {
+            document
+            .querySelectorAll(
+                "#similarChoice .choice-button"
+            )
+            .forEach(other => {
 
-            other.classList.remove(
+                other.classList.remove(
+                    "selected"
+                );
+
+            });
+
+            button.classList.add(
                 "selected"
             );
 
-        });
+            validation.classList.remove(
+                "show"
+            );
 
-        button.classList.add(
-            "selected"
-        );
-
-        validation.classList.remove(
-            "show"
-        );
-
-    }
-);
+        }
+    );
 
 });
 
@@ -1534,88 +1536,92 @@ button.addEventListener(
 ]
 .forEach(element => {
 
-element.addEventListener(
-    "input",
-    () => {
-        validation.classList.remove("show");
-    }
-);
+    element.addEventListener(
+        "input",
+        () => {
+            validation.classList.remove("show");
+        }
+    );
 
-element.addEventListener(
-    "change",
-    () => {
-        validation.classList.remove("show");
-    }
-);
+    element.addEventListener(
+        "change",
+        () => {
+            validation.classList.remove("show");
+        }
+    );
 
 });
 
 
 function validate() {
 
-if (!itemName.value.trim()) {
+    if (!itemName.value.trim()) {
 
-    validation.textContent =
-        "Almost there — tell me what you're buying first.";
+        validation.textContent =
+            "Almost there — tell me what you're buying first.";
 
-    validation.classList.add("show");
+        validation.classList.add("show");
 
-    itemName.focus();
+        itemName.focus();
 
-    return false;
-}
+        return false;
+    }
 
-if (
-    price.value === "" ||
-    Number(price.value) < 0
-) {
 
-    validation.textContent =
-        "Add the price so I can factor it in.";
+    if (
+        price.value === "" ||
+        Number(price.value) < 0
+    ) {
 
-    validation.classList.add("show");
+        validation.textContent =
+            "Add the price so I can factor it in.";
 
-    price.focus();
+        validation.classList.add("show");
 
-    return false;
-}
+        price.focus();
 
-if (!frequency.value) {
+        return false;
+    }
 
-    validation.textContent =
-        "Tell me how often you think you'll use it.";
 
-    validation.classList.add("show");
+    if (!frequency.value) {
 
-    frequency.focus();
+        validation.textContent =
+            "Tell me how often you think you'll use it.";
 
-    return false;
-}
+        validation.classList.add("show");
 
-if (!similarValue) {
+        frequency.focus();
 
-    validation.textContent =
-        "Tell me whether you already own something similar.";
+        return false;
+    }
 
-    validation.classList.add("show");
 
-    return false;
-}
+    if (!similarValue) {
 
-if (!wanted.value) {
+        validation.textContent =
+            "Tell me whether you already own something similar.";
 
-    validation.textContent =
-        "Tell me how long you've wanted it.";
+        validation.classList.add("show");
 
-    validation.classList.add("show");
+        return false;
+    }
 
-    return false;
-}
 
-validation.classList.remove("show");
+    if (!wanted.value) {
 
-return true;
+        validation.textContent =
+            "Tell me how long you've wanted it.";
 
+        validation.classList.add("show");
+
+        return false;
+    }
+
+
+    validation.classList.remove("show");
+
+    return true;
 }
 
 
@@ -1633,6 +1639,7 @@ const frequencyScores = {
 
 };
 
+
 const wantedScores = {
 
     week: -3,
@@ -1642,6 +1649,7 @@ const wantedScores = {
     months6: 3
 
 };
+
 
 const similarScores = {
 
@@ -1653,49 +1661,48 @@ const similarScores = {
 
 function getPriceScore(value) {
 
-if (value <= 50) return 1;
+    if (value <= 50) return 1;
 
-if (value <= 150) return 0;
+    if (value <= 150) return 0;
 
-if (value <= 300) return -1;
+    if (value <= 300) return -1;
 
-if (value <= 500) return -2;
+    if (value <= 500) return -2;
 
-return -3;
-
+    return -3;
 }
 
 
 /* =========================================================
-   TEXT
+   TEXT HELPERS
 ========================================================= */
 
 function frequencyText(value) {
 
-return {
+    return {
 
-    daily: "daily",
-    several: "several times a week",
-    weekly: "weekly",
-    monthly: "a few times a month",
-    rarely: "rarely"
+        daily: "daily",
+        several: "several times a week",
+        weekly: "weekly",
+        monthly: "a few times a month",
+        rarely: "rarely"
 
-}[value];
+    }[value];
 
 }
 
 
 function wantedText(value) {
 
-return {
+    return {
 
-    week: "less than a week",
-    weeks: "1–4 weeks",
-    months1: "1–3 months",
-    months3: "3–6 months",
-    months6: "6+ months"
+        week: "less than a week",
+        weeks: "1–4 weeks",
+        months1: "1–3 months",
+        months3: "3–6 months",
+        months6: "6+ months"
 
-}[value];
+    }[value];
 
 }
 
@@ -1706,68 +1713,67 @@ return {
 
 function makeDecision() {
 
-const data = {
+    const data = {
 
-    name:
-        itemName.value.trim(),
+        name:
+            itemName.value.trim(),
 
-    priceValue:
-        Number(price.value),
+        priceValue:
+            Number(price.value),
 
-    frequency:
-        frequency.value,
+        frequency:
+            frequency.value,
 
-    wanted:
-        wanted.value,
+        wanted:
+            wanted.value,
 
-    similar:
-        similarValue
+        similar:
+            similarValue
 
-};
-
-
-data.frequencyScore =
-    frequencyScores[data.frequency];
-
-data.wantedScore =
-    wantedScores[data.wanted];
-
-data.similarScore =
-    similarScores[data.similar];
-
-data.priceScore =
-    getPriceScore(data.priceValue);
+    };
 
 
-data.score =
-    data.frequencyScore +
-    data.wantedScore +
-    data.similarScore +
-    data.priceScore;
+    data.frequencyScore =
+        frequencyScores[data.frequency];
+
+    data.wantedScore =
+        wantedScores[data.wanted];
+
+    data.similarScore =
+        similarScores[data.similar];
+
+    data.priceScore =
+        getPriceScore(data.priceValue);
 
 
-if (
-    data.frequencyScore >= 3 &&
-    data.wantedScore >= 2
-) {
-
-    data.score += 1;
-
-}
+    data.score =
+        data.frequencyScore +
+        data.wantedScore +
+        data.similarScore +
+        data.priceScore;
 
 
-if (
-    data.similar === "yes" &&
-    data.frequencyScore <= 1
-) {
+    if (
+        data.frequencyScore >= 3 &&
+        data.wantedScore >= 2
+    ) {
 
-    data.score -= 2;
+        data.score += 1;
 
-}
+    }
 
 
-return data;
+    if (
+        data.similar === "yes" &&
+        data.frequencyScore <= 1
+    ) {
 
+        data.score -= 2;
+
+    }
+
+
+    return data;
 }
 
 
@@ -1777,40 +1783,39 @@ return data;
 
 function getCategory(data) {
 
-if (data.score >= 5) {
+    if (data.score >= 5) {
 
-return {
+        return {
 
-    title: "WORTH CONSIDERING",
-    icon: "🟢",
-    badge: "INTENTIONAL PURCHASE"
+            title: "WORTH CONSIDERING",
+            icon: "🟢",
+            badge: "INTENTIONAL PURCHASE"
 
-};
+        };
 
-}
-
-
-if (data.score <= 0) {
-
-return {
-
-    title: "SKIP FOR NOW",
-    icon: "🔴",
-    badge: "PROBABLY NOT NECESSARY"
-
-};
-
-}
+    }
 
 
-return {
+    if (data.score <= 0) {
 
-    title: "PAUSE",
-    icon: "🟡",
-    badge: "GIVE IT A LITTLE MORE TIME"
+        return {
 
-};
+            title: "SKIP FOR NOW",
+            icon: "🔴",
+            badge: "PROBABLY NOT NECESSARY"
 
+        };
+
+    }
+
+
+    return {
+
+        title: "PAUSE",
+        icon: "🟡",
+        badge: "GIVE IT A LITTLE MORE TIME"
+
+    };
 }
 
 
@@ -1820,134 +1825,133 @@ return {
 
 function buildMessage(data, category) {
 
-const name = data.name;
+    const name = data.name;
 
-const freq =
-    frequencyText(data.frequency);
+    const freq =
+        frequencyText(data.frequency);
 
-const wanted =
-    wantedText(data.wanted);
-
-
-if (
-    category.title ===
-    "WORTH CONSIDERING"
-) {
-
-if (
-    data.similar === "no" &&
-    data.frequencyScore >= 3
-) {
-
-return (
-    `You've wanted ${name} for ${wanted} ` +
-    `and expect to use it ${freq}.`
-);
-
-}
+    const wanted =
+        wantedText(data.wanted);
 
 
-if (
-    data.wantedScore >= 2 &&
-    data.similar === "no"
-) {
+    if (
+        category.title ===
+        "WORTH CONSIDERING"
+    ) {
 
-return (
-    `${name} has stayed on your mind for ${wanted}, ` +
-    `and you don't already own something similar.`
-);
+        if (
+            data.similar === "no" &&
+            data.frequencyScore >= 3
+        ) {
 
-}
+            return (
+                `You've wanted ${name} for ${wanted} ` +
+                `and expect to use it ${freq}.`
+            );
 
-
-return (
-    `${name} looks like something you'll actually ` +
-    `use rather than a passing impulse.`
-);
-
-}
+        }
 
 
-if (
-    category.title ===
-    "PAUSE"
-) {
+        if (
+            data.wantedScore >= 2 &&
+            data.similar === "no"
+        ) {
 
-if (
-    data.wantedScore <= 0 &&
-    data.frequencyScore >= 2
-) {
+            return (
+                `${name} has stayed on your mind for ${wanted}, ` +
+                `and you don't already own something similar.`
+            );
 
-return (
-    `You may use ${name} often, but you've only ` +
-    `wanted it for ${wanted}.`
-);
-
-}
+        }
 
 
-if (
-    data.priceScore <= -1 &&
-    data.wantedScore <= 1
-) {
+        return (
+            `${name} looks like something you'll actually ` +
+            `use rather than a passing impulse.`
+        );
 
-return (
-    `${name} is a meaningful spend, and the desire ` +
-    `hasn't had much time to prove itself.`
-);
-
-}
+    }
 
 
-return (
-    `${name} has some potential, but a little more ` +
-    `distance could make the decision clearer.`
-);
+    if (
+        category.title ===
+        "PAUSE"
+    ) {
 
-}
+        if (
+            data.wantedScore <= 0 &&
+            data.frequencyScore >= 2
+        ) {
 
+            return (
+                `You may use ${name} often, but you've only ` +
+                `wanted it for ${wanted}.`
+            );
 
-if (
-    data.similar === "yes" &&
-    data.frequencyScore <= 1
-) {
-
-return (
-    `You already own something similar to ${name} ` +
-    `and don't expect to use this one very often.`
-);
-
-}
+        }
 
 
-if (
-    data.wantedScore <= -1 &&
-    data.frequencyScore <= 1
-) {
+        if (
+            data.priceScore <= -1 &&
+            data.wantedScore <= 1
+        ) {
 
-return (
-    `You've only wanted ${name} for ${wanted} ` +
-    `and don't expect to use it very often.`
-);
+            return (
+                `${name} is a meaningful spend, and the desire ` +
+                `hasn't had much time to prove itself.`
+            );
 
-}
-
-
-if (data.priceScore <= -2) {
-
-return (
-    `${name} is relatively expensive without enough ` +
-    `evidence yet that you'll get frequent use from it.`
-);
-
-}
+        }
 
 
-return (
-    `${name} doesn't currently have enough strong reasons ` +
-    `to justify making the purchase.`
-);
+        return (
+            `${name} has some potential, but a little more ` +
+            `distance could make the decision clearer.`
+        );
 
+    }
+
+
+    if (
+        data.similar === "yes" &&
+        data.frequencyScore <= 1
+    ) {
+
+        return (
+            `You already own something similar to ${name} ` +
+            `and don't expect to use this one very often.`
+        );
+
+    }
+
+
+    if (
+        data.wantedScore <= -1 &&
+        data.frequencyScore <= 1
+    ) {
+
+        return (
+            `You've only wanted ${name} for ${wanted} ` +
+            `and don't expect to use it very often.`
+        );
+
+    }
+
+
+    if (data.priceScore <= -2) {
+
+        return (
+            `${name} is relatively expensive without enough ` +
+            `evidence yet that you'll get frequent use from it.`
+        );
+
+    }
+
+
+    return (
+        `${name} doesn't currently have enough strong reasons ` +
+        `to justify making the purchase.`
+    );
 }
 
 
@@ -1957,88 +1961,87 @@ return (
 
 function buildReason(data, category) {
 
-const reasons = [];
+    const reasons = [];
 
 
-if (data.frequencyScore >= 3) {
+    if (data.frequencyScore >= 3) {
 
-reasons.push("frequent use");
+        reasons.push("frequent use");
 
-}
-else if (data.frequencyScore <= 0) {
+    }
+    else if (data.frequencyScore <= 0) {
 
-reasons.push("limited use");
+        reasons.push("limited use");
 
-}
-
-
-if (data.wantedScore >= 2) {
-
-reasons.push("a lasting desire");
-
-}
-else if (data.wantedScore <= -1) {
-
-reasons.push("a very recent desire");
-
-}
+    }
 
 
-if (data.similar === "no") {
+    if (data.wantedScore >= 2) {
 
-reasons.push("no obvious duplicate");
+        reasons.push("a lasting desire");
 
-}
-else {
+    }
+    else if (data.wantedScore <= -1) {
 
-reasons.push(
-    "something similar already in your life"
-);
+        reasons.push("a very recent desire");
 
-}
+    }
 
 
-const formatted =
-    reasons.length === 1
-        ? reasons[0]
-        : reasons.length === 2
-            ? reasons[0] + " and " + reasons[1]
-            : reasons.slice(0,-1).join(", ") +
-              ", and " +
-              reasons[reasons.length - 1];
+    if (data.similar === "no") {
+
+        reasons.push("no obvious duplicate");
+
+    }
+    else {
+
+        reasons.push(
+            "something similar already in your life"
+        );
+
+    }
 
 
-if (
-    category.title ===
-    "WORTH CONSIDERING"
-) {
-
-return (
-    `The strongest signals are ${formatted}. ` +
-    `That combination points toward a more intentional purchase.`
-);
-
-}
+    const formatted =
+        reasons.length === 1
+            ? reasons[0]
+            : reasons.length === 2
+                ? reasons[0] + " and " + reasons[1]
+                : reasons.slice(0,-1).join(", ") +
+                  ", and " +
+                  reasons[reasons.length - 1];
 
 
-if (
-    category.title ===
-    "PAUSE"
-) {
+    if (
+        category.title ===
+        "WORTH CONSIDERING"
+    ) {
 
-return (
-    `The signals are mixed: ${formatted}. ` +
-    `Waiting briefly can help separate genuine need from impulse.`
-);
+        return (
+            `The strongest signals are ${formatted}. ` +
+            `That combination points toward a more intentional purchase.`
+        );
 
-}
+    }
 
 
-return (
-    `The strongest warning signs are ${formatted}. ` +
-    `Right now, the purchase looks more optional than necessary.`
-);
+    if (
+        category.title ===
+        "PAUSE"
+    ) {
 
+        return (
+            `The signals are mixed: ${formatted}. ` +
+            `Waiting briefly can help separate genuine need from impulse.`
+        );
+
+    }
+
+
+    return (
+        `The strongest warning signs are ${formatted}. ` +
+        `Right now, the purchase looks more optional than necessary.`
+    );
 }
 
 
@@ -2048,29 +2051,31 @@ return (
 
 function getWaitTip(data, category) {
 
-if (category.title === "PAUSE") {
+    if (category.title === "PAUSE") {
 
-return "Try waiting 48 hours before deciding.";
+        return "Try waiting 48 hours before deciding.";
 
-}
+    }
 
-if (category.title === "SKIP FOR NOW") {
 
-return "Keep it on your wishlist instead of your cart.";
+    if (category.title === "SKIP FOR NOW") {
 
-}
+        return "Keep it on your wishlist instead of your cart.";
 
-if (
-    data.wanted === "months6" &&
-    data.frequencyScore >= 3
-) {
+    }
 
-return "This one has earned a place on your shortlist.";
 
-}
+    if (
+        data.wanted === "months6" &&
+        data.frequencyScore >= 3
+    ) {
 
-return "";
+        return "This one has earned a place on your shortlist.";
 
+    }
+
+
+    return "";
 }
 
 
@@ -2080,37 +2085,39 @@ return "";
 
 function renderScoreSummary(data) {
 
-scoreSummary.innerHTML = "";
-
-const items = [
-
-    ["Use", data.frequencyScore],
-    ["Want", data.wantedScore],
-    ["Duplicate", data.similarScore],
-    ["Price", data.priceScore]
-
-];
+    scoreSummary.innerHTML = "";
 
 
-items.forEach(item => {
+    const items = [
 
-const pill =
-    document.createElement("div");
+        ["Use", data.frequencyScore],
+        ["Want", data.wantedScore],
+        ["Duplicate", data.similarScore],
+        ["Price", data.priceScore]
 
-pill.className =
-    "score-pill";
+    ];
 
-const sign =
-    item[1] > 0 ? "+" : "";
 
-pill.innerHTML =
-    `${item[0]} <strong>${sign}${item[1]}</strong>`;
+    items.forEach(item => {
 
-scoreSummary.appendChild(
-    pill
-);
+        const pill =
+            document.createElement("div");
 
-});
+        pill.className =
+            "score-pill";
+
+
+        const sign =
+            item[1] > 0 ? "+" : "";
+
+
+        pill.innerHTML =
+            `${item[0]} <strong>${sign}${item[1]}</strong>`;
+
+
+        scoreSummary.appendChild(pill);
+
+    });
 
 }
 
@@ -2121,60 +2128,65 @@ scoreSummary.appendChild(
 
 function showResult() {
 
-if (!validate()) {
-    return;
-}
-
-const data =
-    makeDecision();
-
-const category =
-    getCategory(data);
+    if (!validate()) {
+        return;
+    }
 
 
-resultIcon.textContent =
-    category.icon;
+    const data =
+        makeDecision();
 
-resultTitle.textContent =
-    category.title;
 
-resultBadge.textContent =
-    category.badge;
+    const category =
+        getCategory(data);
 
-resultMessage.textContent =
-    buildMessage(
-        data,
-        category
+
+    resultIcon.textContent =
+        category.icon;
+
+    resultTitle.textContent =
+        category.title;
+
+    resultBadge.textContent =
+        category.badge;
+
+
+    resultMessage.textContent =
+        buildMessage(
+            data,
+            category
+        );
+
+
+    resultReason.textContent =
+        buildReason(
+            data,
+            category
+        );
+
+
+    waitTip.textContent =
+        getWaitTip(
+            data,
+            category
+        );
+
+
+    renderScoreSummary(data);
+
+
+    inputScreen.classList.remove(
+        "active"
     );
 
-resultReason.textContent =
-    buildReason(
-        data,
-        category
+    resultScreen.classList.add(
+        "active"
     );
-
-waitTip.textContent =
-    getWaitTip(
-        data,
-        category
-    );
-
-renderScoreSummary(data);
-
-
-inputScreen.classList.remove(
-    "active"
-);
-
-resultScreen.classList.add(
-    "active"
-);
-
 }
 
 
 /* =========================================================
-   BUTTON
+   DECIDE BUTTON
 ========================================================= */
 
 decideButton.addEventListener(
@@ -2223,6 +2235,7 @@ resetButton.addEventListener(
 
         scoreSummary.innerHTML = "";
 
+
         validation.classList.remove(
             "show"
         );
@@ -2241,7 +2254,7 @@ resetButton.addEventListener(
 
 
 /* =========================================================
-   ENTER
+   ENTER KEY
 ========================================================= */
 
 itemName.addEventListener(
@@ -2249,7 +2262,9 @@ itemName.addEventListener(
     event => {
 
         if (event.key === "Enter") {
+
             decideButton.click();
+
         }
 
     }
@@ -2261,7 +2276,9 @@ price.addEventListener(
     event => {
 
         if (event.key === "Enter") {
+
             decideButton.click();
+
         }
 
     }
