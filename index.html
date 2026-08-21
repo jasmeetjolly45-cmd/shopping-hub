@@ -1,2290 +1,489 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Do I Really Need This?</title>
-
-<style>
-
-/* =========================================================
-   COLORS
-========================================================= */
-
-:root {
-    --forest: #0D3022;
-    --forest-2: #163D2B;
-    --forest-3: #194532;
-
-    --cream: #F2EBDD;
-    --cream-muted: #C9C1B2;
-
-    --sage: #78936F;
-
-    --gold: #C9A45C;
-    --gold-light: #D8B875;
-
-    --border: rgba(242,235,221,.14);
-
-    --danger: #D89A7C;
-}
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-    box-sizing: border-box;
-}
-
-html,
-body {
-    margin: 0;
-    padding: 0;
-
-    width: 100%;
-    height: 100%;
-
-    overflow: hidden;
-}
-
-body {
-    background: #ffffff;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
-    color: var(--cream);
-}
-
-@media (prefers-color-scheme: dark) {
-
-    body {
-        background: #191919;
-    }
-
-}
-
-
-/* =========================================================
-   OUTER 613 × 447 COMPOSITION
-
-   THIS IS THE DESKTOP BASE.
-   DO NOT CHANGE THESE DIMENSIONS.
-========================================================= */
-
-.composition {
-
-    position: relative;
-
-    width: 100%;
-    max-width: 613px;
-
-    aspect-ratio: 613 / 447;
-
-    flex: 0 0 auto;
-
-    background-image: url("background.png");
-
-    background-repeat: no-repeat;
-
-    background-position: center;
-
-    background-size: 100% 100%;
-
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   INNER FOREST GREEN WIDGET
-
-   541 × 375 approximately
-
-   Percentage positioning is intentional.
-   This is the trick that keeps the beige frame visible
-   when Notion scales the embed.
-========================================================= */
-
-.widget {
-
-    position: absolute;
-
-    left: 5.873%;
-    right: 5.873%;
-
-    top: 8.054%;
-    bottom: 8.054%;
-
-    background: var(--forest);
-
-    border: 1px solid var(--border);
-
-    border-radius: 20px;
-
-    overflow: hidden;
-}
-
-
-/* =========================================================
-   SCREENS
-========================================================= */
-
-.screen {
-
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    padding: 24px 27px 18px;
-
-    background: var(--forest);
-
-    border-radius: inherit;
-
-    display: flex;
-    flex-direction: column;
-
-    overflow: hidden;
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    transform: translateX(8px);
-
-    transition:
-        opacity .2s ease,
-        transform .2s ease;
-}
-
-.screen.active {
-
-    opacity: 1;
-
-    pointer-events: auto;
-
-    transform: translateX(0);
-}
-
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-.header {
-
-    text-align: center;
-
-    flex-shrink: 0;
-}
-
-.header-icon {
-
-    font-size: 15px;
-
-    line-height: 1;
-
-    margin-bottom: 5px;
-}
-
-.title {
-
-    margin: 0;
-
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
-    font-size: 23px;
-
-    font-weight: 400;
-
-    line-height: 1.05;
-
-    letter-spacing: -.025em;
-
-    color: var(--cream);
-}
-
-.subtitle {
-
-    margin: 5px 0 0;
-
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
-    font-size: 9px;
-
-    line-height: 1.2;
-
-    font-style: italic;
-
-    color: var(--cream-muted);
-}
-
-
-/* =========================================================
-   FORM
-========================================================= */
-
-.form-area {
-
-    flex: 1;
-
-    min-height: 0;
-
-    margin-top: 15px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 9px;
-
-    overflow: hidden;
-}
-
-.field {
-
-    width: 100%;
-
-    flex-shrink: 0;
-}
-
-.field-label {
-
-    display: block;
-
-    margin-bottom: 5px;
-
-    font-size: 7px;
-
-    font-weight: 700;
-
-    letter-spacing: .12em;
-
-    text-transform: uppercase;
-
-    color: var(--cream);
-}
-
-.field-input,
-.field-select {
-
-    width: 100%;
-
-    height: 31px;
-
-    padding: 0 11px;
-
-    border:
-        1px solid
-        rgba(242,235,221,.14);
-
-    border-radius: 7px;
-
-    outline: none;
-
-    background: var(--forest-2);
-
-    color: var(--cream);
-
-    font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
-    font-size: 10px;
-
-    transition:
-        border-color .15s ease,
-        background .15s ease;
-}
-
-.field-input::placeholder {
-
-    color:
-        rgba(242,235,221,.38);
-}
-
-.field-input:focus,
-.field-select:focus {
-
-    border-color:
-        rgba(201,164,92,.55);
-
-    background:
-        var(--forest-3);
-}
-
-.field-select {
-
-    cursor: pointer;
-
-    appearance: none;
-
-    -webkit-appearance: none;
-
-    background-image:
-        linear-gradient(
-            45deg,
-            transparent 50%,
-            var(--gold) 50%
-        ),
-        linear-gradient(
-            135deg,
-            var(--gold) 50%,
-            transparent 50%
-        );
-
-    background-position:
-        calc(100% - 13px) 13px,
-        calc(100% - 9px) 13px;
-
-    background-size:
-        4px 4px,
-        4px 4px;
-
-    background-repeat: no-repeat;
-}
-
-.field-select option {
-
-    background: var(--forest);
-
-    color: var(--cream);
-}
-
-
-/* =========================================================
-   TWO COLUMN FIELDS
-========================================================= */
-
-.field-grid {
-
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 12px;
-}
-
-
-/* =========================================================
-   YES / NO
-========================================================= */
-
-.choice-group {
-
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 7px;
-}
-
-.choice-button {
-
-    height: 31px;
-
-    border:
-        1px solid
-        rgba(242,235,221,.14);
-
-    border-radius: 7px;
-
-    background:
-        var(--forest-2);
-
-    color:
-        var(--cream-muted);
-
-    font-size: 9px;
-
-    cursor: pointer;
-
-    transition:
-        background .15s ease,
-        border-color .15s ease,
-        color .15s ease;
-}
-
-.choice-button:hover {
-
-    border-color:
-        rgba(201,164,92,.42);
-
-    color:
-        var(--cream);
-}
-
-.choice-button.selected {
-
-    background:
-        rgba(120,147,111,.16);
-
-    border-color:
-        var(--sage);
-
-    color:
-        var(--cream);
-
-    font-weight: 600;
-}
-
-
-/* =========================================================
-   VALIDATION
-========================================================= */
-
-.validation {
-
-    min-height: 11px;
-
-    flex-shrink: 0;
-
-    margin-top: 2px;
-
-    text-align: center;
-
-    font-size: 7px;
-
-    color: var(--danger);
-
-    opacity: 0;
-
-    transition: opacity .15s ease;
-}
-
-.validation.show {
-    opacity: 1;
-}
-
-
-/* =========================================================
-   MAIN BUTTON
-========================================================= */
-
-.primary-button {
-
-    width: 100%;
-
-    height: 34px;
-
-    flex-shrink: 0;
-
-    border: none;
-
-    border-radius: 7px;
-
-    background: var(--gold);
-
-    color: #10281B;
-
-    font-size: 8.5px;
-
-    font-weight: 700;
-
-    letter-spacing: .10em;
-
-    text-transform: uppercase;
-
-    cursor: pointer;
-
-    transition:
-        background .15s ease,
-        transform .12s ease;
-}
-
-.primary-button:hover {
-
-    background: var(--gold-light);
-}
-
-.primary-button:active {
-
-    transform: scale(.99);
-}
-
-
-/* =========================================================
-   RESULT SCREEN
-========================================================= */
-
-.result-screen {
-
-    text-align: center;
-
-    padding: 22px 27px 18px;
-}
-
-.result-icon {
-
-    font-size: 17px;
-
-    margin-bottom: 6px;
-}
-
-.result-kicker {
-
-    margin: 0 0 5px;
-
-    font-size: 7px;
-
-    font-weight: 700;
-
-    letter-spacing: .15em;
-
-    text-transform: uppercase;
-
-    color: var(--gold);
-}
-
-.result-title {
-
-    margin: 0;
-
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
-    font-size: 25px;
-
-    line-height: 1;
-
-    font-weight: 400;
-
-    color: var(--cream);
-}
-
-.result-badge {
-
-    display: inline-block;
-
-    margin-top: 8px;
-
-    padding: 5px 12px;
-
-    border:
-        1px solid
-        rgba(120,147,111,.38);
-
-    border-radius: 20px;
-
-    background:
-        rgba(120,147,111,.13);
-
-    color: #AABD9F;
-
-    font-size: 7px;
-
-    font-weight: 700;
-
-    letter-spacing: .10em;
-}
-
-.result-content {
-
-    flex: 1;
-
-    min-height: 0;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding: 8px 0;
-}
-
-.result-message {
-
-    width: 390px;
-
-    max-width: 100%;
-
-    margin: 0;
-
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
-
-    font-size: 13px;
-
-    line-height: 1.4;
-
-    color: var(--cream);
-}
-
-.result-reason {
-
-    width: 360px;
-
-    max-width: 100%;
-
-    margin: 10px 0 0;
-
-    font-size: 8px;
-
-    line-height: 1.45;
-
-    color: var(--cream-muted);
-}
-
-.score-summary {
-
-    width: 360px;
-
-    max-width: 100%;
-
-    margin-top: 12px;
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 6px;
-}
-
-.score-pill {
-
-    padding: 5px 8px;
-
-    border:
-        1px solid
-        var(--border);
-
-    border-radius: 6px;
-
-    background:
-        rgba(22,61,43,.65);
-
-    font-size: 6.5px;
-
-    color: var(--cream-muted);
-}
-
-.score-pill strong {
-
-    color: var(--cream);
-}
-
-.wait-tip {
-
-    margin-top: 8px;
-
-    font-size: 7px;
-
-    color: var(--gold);
-
-    font-weight: 600;
-}
-
-.reset-button {
-
-    width: 100%;
-
-    height: 31px;
-
-    flex-shrink: 0;
-
-    border:
-        1px solid
-        rgba(242,235,221,.14);
-
-    border-radius: 7px;
-
-    background:
-        var(--forest-2);
-
-    color:
-        var(--cream-muted);
-
-    font-size: 8px;
-
-    font-weight: 700;
-
-    letter-spacing: .10em;
-
-    text-transform: uppercase;
-
-    cursor: pointer;
-
-    transition:
-        background .15s ease,
-        color .15s ease,
-        border-color .15s ease;
-}
-
-.reset-button:hover {
-
-    background:
-        rgba(120,147,111,.16);
-
-    border-color:
-        var(--sage);
-
-    color:
-        var(--cream);
-}
-
-
-/* =========================================================
-   =========================================================
-   MOBILE / TOUCH DEVICES ONLY
-   =========================================================
-
-   IMPORTANT:
-   There is NO max-width breakpoint here.
-
-   This means desktop is completely untouched.
-
-   Notion/iPhone will trigger these rules through the
-   pointer/coarse media query.
-========================================================= */
-
-@media (hover: none) and (pointer: coarse) {
-
-    /*
-       The outer composition keeps the SAME
-       613 : 447 aspect ratio.
-
-       This is critical for the beige frame.
-    */
-
-    .composition {
-
-        width: 100%;
-
-        max-width: 613px;
-
-        aspect-ratio: 613 / 447;
-
-        background-size: 100% 100%;
-
-        overflow: hidden;
-    }
-
-
-    /*
-       DO NOT use height:100%.
-
-       Keep the percentage positioning.
-    */
-
-    .widget {
-
-        left: 5.873%;
-        right: 5.873%;
-
-        top: 8.054%;
-        bottom: 8.054%;
-
-        border-radius: 18px;
-    }
-
-
-    /*
-       Slightly reduce internal spacing so the entire
-       form can fit naturally when the composition scales.
-    */
-
-    .screen {
-
-        padding:
-            17px
-            18px
-            13px;
-    }
-
-
-    .header-icon {
-
-        font-size: 13px;
-
-        margin-bottom: 4px;
-    }
-
-
-    .title {
-
-        font-size: 19px;
-
-        line-height: 1.05;
-    }
-
-
-    .subtitle {
-
-        font-size: 7.5px;
-
-        margin-top: 4px;
-    }
-
-
-    .form-area {
-
-        margin-top: 10px;
-
-        gap: 6px;
-
-        /*
-           IMPORTANT:
-           Don't hide the final form elements.
-        */
-
-        overflow: visible;
-    }
-
-
-    .field-label {
-
-        margin-bottom: 3px;
-
-        font-size: 6px;
-
-        line-height: 1.1;
-    }
-
-
-    .field-input,
-    .field-select {
-
-        height: 26px;
-
-        padding:
-            0
-            9px;
-
-        border-radius: 6px;
-
-        font-size: 8.5px;
-    }
-
-
-    .field-select {
-
-        background-position:
-            calc(100% - 11px) 10px,
-            calc(100% - 7px) 10px;
-    }
-
-
-    .field-grid {
-
-        gap: 8px;
-    }
-
-
-    .choice-group {
-
-        gap: 7px;
-    }
-
-
-    .choice-button {
-
-        height: 26px;
-
-        border-radius: 6px;
-
-        font-size: 8px;
-    }
-
-
-    .validation {
-
-        min-height: 8px;
-
-        margin-top: 1px;
-
-        font-size: 6px;
-    }
-
-
-    .primary-button {
-
-        height: 30px;
-
-        border-radius: 6px;
-
-        font-size: 7px;
-
-        margin-top: 4px;
-    }
-
-
-    /* =====================================================
-       MOBILE RESULT
-    ===================================================== */
-
-    .result-screen {
-
-        padding:
-            17px
-            18px
-            13px;
-    }
-
-
-    .result-icon {
-
-        font-size: 14px;
-
-        margin-bottom: 4px;
-    }
-
-
-    .result-kicker {
-
-        font-size: 6px;
-
-        margin-bottom: 4px;
-    }
-
-
-    .result-title {
-
-        font-size: 20px;
-    }
-
-
-    .result-badge {
-
-        margin-top: 6px;
-
-        padding:
-            4px
-            9px;
-
-        font-size: 6px;
-    }
-
-
-    .result-message {
-
-        font-size: 10px;
-
-        line-height: 1.35;
-    }
-
-
-    .result-reason {
-
-        margin-top: 7px;
-
-        font-size: 6.8px;
-
-        line-height: 1.4;
-    }
-
-
-    .score-summary {
-
-        margin-top: 8px;
-
-        gap: 4px;
-    }
-
-
-    .score-pill {
-
-        padding:
-            4px
-            6px;
-
-        font-size: 5px;
-    }
-
-
-    .wait-tip {
-
-        margin-top: 6px;
-
-        font-size: 6px;
-    }
-
-
-    .reset-button {
-
-        height: 27px;
-
-        font-size: 6.5px;
-    }
-
-}
-
-
-/* =========================================================
-   EXTRA SMALL TOUCH DEVICES
-========================================================= */
-
-@media (hover: none) and (pointer: coarse)
-       and (max-height: 700px) {
-
-    .screen {
-
-        padding:
-            14px
-            16px
-            11px;
-    }
-
-
-    .title {
-
-        font-size: 18px;
-    }
-
-
-    .subtitle {
-
-        font-size: 7px;
-    }
-
-
-    .form-area {
-
-        margin-top: 8px;
-
-        gap: 5px;
-    }
-
-
-    .field-label {
-
-        font-size: 5.7px;
-
-        margin-bottom: 3px;
-    }
-
-
-    .field-input,
-    .field-select {
-
-        height: 25px;
-
-        font-size: 8px;
-    }
-
-
-    .choice-button {
-
-        height: 25px;
-
-        font-size: 7.5px;
-    }
-
-
-    .primary-button {
-
-        height: 29px;
-
-        font-size: 6.8px;
-    }
-
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do I Really Need This?</title>
+    <style>
+        :root {
+            --notion-bg: #ffffff;
+            --beige-frame: #F4F0EA;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --notion-bg: #191919;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--notion-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+        }
+
+        /* Scaling Wrapper to prevent mobile cutoff */
+        .widget-scaler {
+            width: 100%;
+            max-width: 613px;
+            aspect-ratio: 613 / 447;
+            position: relative;
+        }
+
+        /* Outer Composition (613 x 447 ratio) */
+        .widget-outer-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 613px;
+            height: 447px;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-color: var(--beige-frame);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transform-origin: top left;
+        }
+
+        /* Inner Forest Green Interactive Widget matching the exact visual style */
+        .widget-inner {
+            position: absolute;
+            left: 5.873%;
+            right: 5.873%;
+            top: 8.054%;
+            bottom: 8.054%;
+            background-color: #0B291E;
+            border-radius: 16px;
+            color: #F4F0EA;
+            padding: 22px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: inset 0 0 0 1px rgba(244, 240, 234, 0.08);
+        }
+
+        /* Header matching screenshot */
+        .widget-header {
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .widget-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #FFFFFF;
+            font-family: Georgia, serif;
+            letter-spacing: 0.2px;
+            margin-bottom: 2px;
+        }
+
+        .widget-subtitle {
+            font-size: 0.68rem;
+            color: #A3B8B0;
+            font-style: italic;
+            font-family: Georgia, serif;
+        }
+
+        /* Form Controls layout matching screenshot */
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-label {
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.8px;
+        }
+
+        .form-input, .form-select {
+            background: #071E15;
+            border: 1px solid rgba(244, 240, 234, 0.12);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            outline: none;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+
+        .form-input::placeholder {
+            color: #6C8278;
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: #D4AF37;
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 12px;
+            cursor: pointer;
+            color: #C2D0C9;
+        }
+
+        .form-select option {
+            background-color: #0B291E;
+            color: #FFFFFF;
+        }
+
+        /* Radio Buttons Box Style matching screenshot */
+        .radio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .radio-box {
+            background: #071E15;
+            border: 1px solid rgba(244, 240, 234, 0.12);
+            border-radius: 6px;
+            padding: 7px;
+            text-align: center;
+            font-size: 0.72rem;
+            color: #C2D0C9;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .radio-box:hover {
+            border-color: rgba(244, 240, 234, 0.3);
+            color: #FFF;
+        }
+
+        .radio-box.active {
+            background: #071E15;
+            border-color: #D4AF37;
+            color: #FFFFFF;
+            font-weight: 500;
+            box-shadow: inset 0 0 0 1px #D4AF37;
+        }
+
+        /* Footer & Gold Action Button */
+        .widget-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .error-message {
+            font-size: 0.6rem;
+            color: #E0A96D;
+            text-align: center;
+            height: 12px;
+            visibility: hidden;
+        }
+
+        .error-message.visible {
+            visibility: visible;
+        }
+
+        .btn-main {
+            background-color: #C5A059;
+            color: #071E15;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-main:hover {
+            opacity: 0.92;
+        }
+
+        .btn-main:active {
+            transform: scale(0.99);
+        }
+
+        /* Result View State */
+        .result-state {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-badge {
+            font-size: 0.58rem;
+            letter-spacing: 1.5px;
+            color: #D4AF37;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .result-headline {
+            font-size: 1.15rem;
+            font-family: Georgia, serif;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .result-reason {
+            font-size: 0.72rem;
+            color: #C2D0C9;
+            background: #071E15;
+            padding: 8px 14px;
+            border-radius: 6px;
+            border-left: 2px solid #D4AF37;
+            margin-bottom: 8px;
+            max-width: 95%;
+            line-height: 1.35;
+            text-align: left;
+        }
+
+        .result-subline {
+            font-size: 0.65rem;
+            color: #A3B8B0;
+            margin-bottom: 12px;
+        }
+
+        .btn-reset {
+            background-color: rgba(244, 240, 234, 0.08);
+            border: 1px solid rgba(244, 240, 234, 0.15);
+            color: #F4F0EA;
+            padding: 6px 16px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-reset:hover {
+            background-color: rgba(244, 240, 234, 0.15);
+        }
+    </style>
 </head>
-
-
 <body>
 
-
-<div class="composition">
-
-
-<div class="widget">
-
-
-<!-- =====================================================
-     INPUT SCREEN
-===================================================== -->
-
-<section
-    class="screen active"
-    id="inputScreen"
->
-
-
-<div class="header">
-
-<div class="header-icon">
-🛍️
-</div>
-
-<h1 class="title">
-Do I Really Need This?
-</h1>
-
-<p class="subtitle">
-A quick reality check before you buy.
-</p>
-
-</div>
-
-
-<div
-    class="form-area"
-    id="formArea"
->
-
-
-<div class="field">
-
-<label
-    class="field-label"
-    for="itemName"
->
-What are you considering buying?
-</label>
-
-<input
-    id="itemName"
-    class="field-input"
-    type="text"
-    placeholder="New headphones"
-    maxlength="80"
-    autocomplete="off"
->
-
-</div>
-
-
-<div class="field">
-
-<label
-    class="field-label"
-    for="price"
->
-Price
-</label>
-
-<input
-    id="price"
-    class="field-input"
-    type="number"
-    min="0"
-    step="0.01"
-    placeholder="180"
-    inputmode="decimal"
->
-
-</div>
-
-
-<div class="field-grid">
-
-
-<div class="field">
-
-<label
-    class="field-label"
-    for="frequency"
->
-How often will you use it?
-</label>
-
-<select
-    id="frequency"
-    class="field-select"
->
-
-<option value="">
-Select frequency
-</option>
-
-<option value="daily">
-Daily
-</option>
-
-<option value="several">
-Several times a week
-</option>
-
-<option value="weekly">
-Weekly
-</option>
-
-<option value="monthly">
-A few times a month
-</option>
-
-<option value="rarely">
-Rarely
-</option>
-
-</select>
-
-</div>
-
-
-<div class="field">
-
-<label
-    class="field-label"
-    for="wanted"
->
-How long have you wanted it?
-</label>
-
-<select
-    id="wanted"
-    class="field-select"
->
-
-<option value="">
-Select timeframe
-</option>
-
-<option value="week">
-Less than a week
-</option>
-
-<option value="weeks">
-1–4 weeks
-</option>
-
-<option value="months1">
-1–3 months
-</option>
-
-<option value="months3">
-3–6 months
-</option>
-
-<option value="months6">
-6+ months
-</option>
-
-</select>
-
-</div>
-
-</div>
-
-
-<div class="field">
-
-<label class="field-label">
-Do you already own something similar?
-</label>
-
-<div
-    class="choice-group"
-    id="similarChoice"
->
-
-<button
-    type="button"
-    class="choice-button"
-    data-value="yes"
->
-Yes
-</button>
-
-<button
-    type="button"
-    class="choice-button"
-    data-value="no"
->
-No
-</button>
-
-</div>
-
-</div>
-
-
-</div>
-
-
-<div
-    class="validation"
-    id="validation"
->
-Almost there — fill in the details above.
-</div>
-
-
-<button
-    type="button"
-    class="primary-button"
-    id="decideButton"
->
-Decide For Me ✨
-</button>
-
-
-</section>
-
-
-<!-- =====================================================
-     RESULT SCREEN
-===================================================== -->
-
-<section
-    class="screen result-screen"
-    id="resultScreen"
->
-
-
-<div class="header">
-
-<div
-    class="result-icon"
-    id="resultIcon"
->
-✨
-</div>
-
-<p class="result-kicker">
-RESULT
-</p>
-
-<h1
-    class="result-title"
-    id="resultTitle"
->
-WORTH CONSIDERING
-</h1>
-
-<div
-    class="result-badge"
-    id="resultBadge"
->
-INTENTIONAL PURCHASE
-</div>
-
-</div>
-
-
-<div class="result-content">
-
-<p
-    class="result-message"
-    id="resultMessage"
-></p>
-
-<p
-    class="result-reason"
-    id="resultReason"
-></p>
-
-<div
-    class="score-summary"
-    id="scoreSummary"
-></div>
-
-<div
-    class="wait-tip"
-    id="waitTip"
-></div>
-
-</div>
-
-
-<button
-    type="button"
-    class="reset-button"
-    id="resetButton"
->
-Reset ↻
-</button>
-
-
-</section>
-
-
-</div>
-
-</div>
-
-
-<script>
-
-/* =========================================================
-   ELEMENTS
-========================================================= */
-
-const inputScreen =
-    document.getElementById("inputScreen");
-
-const resultScreen =
-    document.getElementById("resultScreen");
-
-const itemName =
-    document.getElementById("itemName");
-
-const price =
-    document.getElementById("price");
-
-const frequency =
-    document.getElementById("frequency");
-
-const wanted =
-    document.getElementById("wanted");
-
-const validation =
-    document.getElementById("validation");
-
-const decideButton =
-    document.getElementById("decideButton");
-
-const resetButton =
-    document.getElementById("resetButton");
-
-const resultIcon =
-    document.getElementById("resultIcon");
-
-const resultTitle =
-    document.getElementById("resultTitle");
-
-const resultBadge =
-    document.getElementById("resultBadge");
-
-const resultMessage =
-    document.getElementById("resultMessage");
-
-const resultReason =
-    document.getElementById("resultReason");
-
-const scoreSummary =
-    document.getElementById("scoreSummary");
-
-const waitTip =
-    document.getElementById("waitTip");
-
-let similarValue = "";
-
-
-/* =========================================================
-   YES / NO
-========================================================= */
-
-document
-.querySelectorAll(
-    "#similarChoice .choice-button"
-)
-.forEach(button => {
-
-    button.addEventListener(
-        "click",
-        () => {
-
-            similarValue =
-                button.dataset.value;
-
-            document
-            .querySelectorAll(
-                "#similarChoice .choice-button"
-            )
-            .forEach(other => {
-
-                other.classList.remove(
-                    "selected"
-                );
-
+    <div class="widget-scaler" id="widgetScaler">
+        <div class="widget-outer-container">
+            <div class="widget-inner">
+                
+                <!-- Header -->
+                <div class="widget-header">
+                    <h1 class="widget-title">Do I Really Need This?</h1>
+                    <p class="widget-subtitle">A quick reality check before you buy.</p>
+                </div>
+
+                <!-- Input Form View -->
+                <div id="formView" class="form-container">
+                    <div class="form-group">
+                        <label class="form-label">WHAT ARE YOU CONSIDERING BUYING?</label>
+                        <input type="text" id="itemName" class="form-input" placeholder="New headphones">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">PRICE</label>
+                        <input type="text" id="itemPrice" class="form-input" placeholder="180">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">HOW OFTEN WILL YOU USE IT?</label>
+                            <select id="frequencySelect" class="form-select">
+                                <option value="" disabled selected>Select frequency</option>
+                                <option value="Daily">Daily</option>
+                                <option value="Weekly">Weekly</option>
+                                <option value="Monthly">Monthly</option>
+                                <option value="Rarely">Rarely</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">HOW LONG HAVE YOU WANTED IT?</label>
+                            <select id="durationSelect" class="form-select">
+                                <option value="" disabled selected>Select timeframe</option>
+                                <option value="Short">Less than a week / 1–4 weeks</option>
+                                <option value="Medium">1–3 months</option>
+                                <option value="Long">3–6+ months</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">DO YOU ALREADY OWN SOMETHING SIMILAR?</label>
+                        <div class="radio-grid" id="similarGroup">
+                            <div class="radio-box" data-value="Yes">Yes</div>
+                            <div class="radio-box active" data-value="No">No</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result View State -->
+                <div id="resultView" class="result-state">
+                    <div class="result-badge">RESULT</div>
+                    <div id="resultHeadline" class="result-headline">WORTH CONSIDERING ✨</div>
+                    <div id="resultReason" class="result-reason">You've wanted this for a while and expect to use it frequently.</div>
+                    <div id="resultSubline" class="result-subline">It sounds like a purchase you'll actually get value from.</div>
+                    <button id="resetBtn" class="btn-reset">RESET ↻</button>
+                </div>
+
+                <!-- Footer Action -->
+                <div class="widget-footer" id="widgetFooter">
+                    <div id="errorMsg" class="error-message">Almost there — please complete the required fields.</div>
+                    <button id="decideBtn" class="btn-main">DECIDE FOR ME ✨</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Automatic scaling script to keep aspect ratio flawless on any screen size without scrolling
+        function scaleWidget() {
+            const scaler = document.getElementById('widgetScaler');
+            const outer = document.querySelector('.widget-outer-container');
+            const containerWidth = scaler.clientWidth;
+            const scale = containerWidth / 613;
+            outer.style.transform = `scale(${scale})`;
+            scaler.style.height = `${447 * scale}px`;
+        }
+
+        window.addEventListener('resize', scaleWidget);
+        window.addEventListener('load', scaleWidget);
+        scaleWidget();
+
+        // State management
+        let selectedSimilar = 'No';
+
+        document.querySelectorAll('#similarGroup .radio-box').forEach(box => {
+            box.addEventListener('click', () => {
+                document.querySelectorAll('#similarGroup .radio-box').forEach(b => b.classList.remove('active'));
+                box.classList.add('active');
+                selectedSimilar = box.dataset.value;
+                document.getElementById('errorMsg').classList.remove('visible');
             });
-
-            button.classList.add(
-                "selected"
-            );
-
-            validation.classList.remove(
-                "show"
-            );
-
-        }
-    );
-
-});
-
-
-/* =========================================================
-   VALIDATION
-========================================================= */
-
-[
-    itemName,
-    price,
-    frequency,
-    wanted
-]
-.forEach(element => {
-
-    element.addEventListener(
-        "input",
-        () => {
-            validation.classList.remove("show");
-        }
-    );
-
-    element.addEventListener(
-        "change",
-        () => {
-            validation.classList.remove("show");
-        }
-    );
-
-});
-
-
-function validate() {
-
-    if (!itemName.value.trim()) {
-
-        validation.textContent =
-            "Almost there — tell me what you're buying first.";
-
-        validation.classList.add("show");
-
-        itemName.focus();
-
-        return false;
-    }
-
-
-    if (
-        price.value === "" ||
-        Number(price.value) < 0
-    ) {
-
-        validation.textContent =
-            "Add the price so I can factor it in.";
-
-        validation.classList.add("show");
-
-        price.focus();
-
-        return false;
-    }
-
-
-    if (!frequency.value) {
-
-        validation.textContent =
-            "Tell me how often you think you'll use it.";
-
-        validation.classList.add("show");
-
-        frequency.focus();
-
-        return false;
-    }
-
-
-    if (!similarValue) {
-
-        validation.textContent =
-            "Tell me whether you already own something similar.";
-
-        validation.classList.add("show");
-
-        return false;
-    }
-
-
-    if (!wanted.value) {
-
-        validation.textContent =
-            "Tell me how long you've wanted it.";
-
-        validation.classList.add("show");
-
-        return false;
-    }
-
-
-    validation.classList.remove("show");
-
-    return true;
-}
-
-
-/* =========================================================
-   SCORING
-========================================================= */
-
-const frequencyScores = {
-
-    daily: 4,
-    several: 3,
-    weekly: 2,
-    monthly: 1,
-    rarely: -2
-
-};
-
-
-const wantedScores = {
-
-    week: -3,
-    weeks: -1,
-    months1: 1,
-    months3: 2,
-    months6: 3
-
-};
-
-
-const similarScores = {
-
-    no: 3,
-    yes: -3
-
-};
-
-
-function getPriceScore(value) {
-
-    if (value <= 50) return 1;
-
-    if (value <= 150) return 0;
-
-    if (value <= 300) return -1;
-
-    if (value <= 500) return -2;
-
-    return -3;
-}
-
-
-/* =========================================================
-   TEXT HELPERS
-========================================================= */
-
-function frequencyText(value) {
-
-    return {
-
-        daily: "daily",
-        several: "several times a week",
-        weekly: "weekly",
-        monthly: "a few times a month",
-        rarely: "rarely"
-
-    }[value];
-
-}
-
-
-function wantedText(value) {
-
-    return {
-
-        week: "less than a week",
-        weeks: "1–4 weeks",
-        months1: "1–3 months",
-        months3: "3–6 months",
-        months6: "6+ months"
-
-    }[value];
-
-}
-
-
-/* =========================================================
-   DECISION
-========================================================= */
-
-function makeDecision() {
-
-    const data = {
-
-        name:
-            itemName.value.trim(),
-
-        priceValue:
-            Number(price.value),
-
-        frequency:
-            frequency.value,
-
-        wanted:
-            wanted.value,
-
-        similar:
-            similarValue
-
-    };
-
-
-    data.frequencyScore =
-        frequencyScores[data.frequency];
-
-    data.wantedScore =
-        wantedScores[data.wanted];
-
-    data.similarScore =
-        similarScores[data.similar];
-
-    data.priceScore =
-        getPriceScore(data.priceValue);
-
-
-    data.score =
-        data.frequencyScore +
-        data.wantedScore +
-        data.similarScore +
-        data.priceScore;
-
-
-    if (
-        data.frequencyScore >= 3 &&
-        data.wantedScore >= 2
-    ) {
-
-        data.score += 1;
-
-    }
-
-
-    if (
-        data.similar === "yes" &&
-        data.frequencyScore <= 1
-    ) {
-
-        data.score -= 2;
-
-    }
-
-
-    return data;
-}
-
-
-/* =========================================================
-   CATEGORY
-========================================================= */
-
-function getCategory(data) {
-
-    if (data.score >= 5) {
-
-        return {
-
-            title: "WORTH CONSIDERING",
-            icon: "🟢",
-            badge: "INTENTIONAL PURCHASE"
-
-        };
-
-    }
-
-
-    if (data.score <= 0) {
-
-        return {
-
-            title: "SKIP FOR NOW",
-            icon: "🔴",
-            badge: "PROBABLY NOT NECESSARY"
-
-        };
-
-    }
-
-
-    return {
-
-        title: "PAUSE",
-        icon: "🟡",
-        badge: "GIVE IT A LITTLE MORE TIME"
-
-    };
-}
-
-
-/* =========================================================
-   MESSAGE
-========================================================= */
-
-function buildMessage(data, category) {
-
-    const name = data.name;
-
-    const freq =
-        frequencyText(data.frequency);
-
-    const wanted =
-        wantedText(data.wanted);
-
-
-    if (
-        category.title ===
-        "WORTH CONSIDERING"
-    ) {
-
-        if (
-            data.similar === "no" &&
-            data.frequencyScore >= 3
-        ) {
-
-            return (
-                `You've wanted ${name} for ${wanted} ` +
-                `and expect to use it ${freq}.`
-            );
-
-        }
-
-
-        if (
-            data.wantedScore >= 2 &&
-            data.similar === "no"
-        ) {
-
-            return (
-                `${name} has stayed on your mind for ${wanted}, ` +
-                `and you don't already own something similar.`
-            );
-
-        }
-
-
-        return (
-            `${name} looks like something you'll actually ` +
-            `use rather than a passing impulse.`
-        );
-
-    }
-
-
-    if (
-        category.title ===
-        "PAUSE"
-    ) {
-
-        if (
-            data.wantedScore <= 0 &&
-            data.frequencyScore >= 2
-        ) {
-
-            return (
-                `You may use ${name} often, but you've only ` +
-                `wanted it for ${wanted}.`
-            );
-
-        }
-
-
-        if (
-            data.priceScore <= -1 &&
-            data.wantedScore <= 1
-        ) {
-
-            return (
-                `${name} is a meaningful spend, and the desire ` +
-                `hasn't had much time to prove itself.`
-            );
-
-        }
-
-
-        return (
-            `${name} has some potential, but a little more ` +
-            `distance could make the decision clearer.`
-        );
-
-    }
-
-
-    if (
-        data.similar === "yes" &&
-        data.frequencyScore <= 1
-    ) {
-
-        return (
-            `You already own something similar to ${name} ` +
-            `and don't expect to use this one very often.`
-        );
-
-    }
-
-
-    if (
-        data.wantedScore <= -1 &&
-        data.frequencyScore <= 1
-    ) {
-
-        return (
-            `You've only wanted ${name} for ${wanted} ` +
-            `and don't expect to use it very often.`
-        );
-
-    }
-
-
-    if (data.priceScore <= -2) {
-
-        return (
-            `${name} is relatively expensive without enough ` +
-            `evidence yet that you'll get frequent use from it.`
-        );
-
-    }
-
-
-    return (
-        `${name} doesn't currently have enough strong reasons ` +
-        `to justify making the purchase.`
-    );
-}
-
-
-/* =========================================================
-   REASON
-========================================================= */
-
-function buildReason(data, category) {
-
-    const reasons = [];
-
-
-    if (data.frequencyScore >= 3) {
-
-        reasons.push("frequent use");
-
-    }
-    else if (data.frequencyScore <= 0) {
-
-        reasons.push("limited use");
-
-    }
-
-
-    if (data.wantedScore >= 2) {
-
-        reasons.push("a lasting desire");
-
-    }
-    else if (data.wantedScore <= -1) {
-
-        reasons.push("a very recent desire");
-
-    }
-
-
-    if (data.similar === "no") {
-
-        reasons.push("no obvious duplicate");
-
-    }
-    else {
-
-        reasons.push(
-            "something similar already in your life"
-        );
-
-    }
-
-
-    const formatted =
-        reasons.length === 1
-            ? reasons[0]
-            : reasons.length === 2
-                ? reasons[0] + " and " + reasons[1]
-                : reasons.slice(0,-1).join(", ") +
-                  ", and " +
-                  reasons[reasons.length - 1];
-
-
-    if (
-        category.title ===
-        "WORTH CONSIDERING"
-    ) {
-
-        return (
-            `The strongest signals are ${formatted}. ` +
-            `That combination points toward a more intentional purchase.`
-        );
-
-    }
-
-
-    if (
-        category.title ===
-        "PAUSE"
-    ) {
-
-        return (
-            `The signals are mixed: ${formatted}. ` +
-            `Waiting briefly can help separate genuine need from impulse.`
-        );
-
-    }
-
-
-    return (
-        `The strongest warning signs are ${formatted}. ` +
-        `Right now, the purchase looks more optional than necessary.`
-    );
-}
-
-
-/* =========================================================
-   WAIT TIP
-========================================================= */
-
-function getWaitTip(data, category) {
-
-    if (category.title === "PAUSE") {
-
-        return "Try waiting 48 hours before deciding.";
-
-    }
-
-
-    if (category.title === "SKIP FOR NOW") {
-
-        return "Keep it on your wishlist instead of your cart.";
-
-    }
-
-
-    if (
-        data.wanted === "months6" &&
-        data.frequencyScore >= 3
-    ) {
-
-        return "This one has earned a place on your shortlist.";
-
-    }
-
-
-    return "";
-}
-
-
-/* =========================================================
-   SCORE SUMMARY
-========================================================= */
-
-function renderScoreSummary(data) {
-
-    scoreSummary.innerHTML = "";
-
-
-    const items = [
-
-        ["Use", data.frequencyScore],
-        ["Want", data.wantedScore],
-        ["Duplicate", data.similarScore],
-        ["Price", data.priceScore]
-
-    ];
-
-
-    items.forEach(item => {
-
-        const pill =
-            document.createElement("div");
-
-        pill.className =
-            "score-pill";
-
-
-        const sign =
-            item[1] > 0 ? "+" : "";
-
-
-        pill.innerHTML =
-            `${item[0]} <strong>${sign}${item[1]}</strong>`;
-
-
-        scoreSummary.appendChild(pill);
-
-    });
-
-}
-
-
-/* =========================================================
-   SHOW RESULT
-========================================================= */
-
-function showResult() {
-
-    if (!validate()) {
-        return;
-    }
-
-
-    const data =
-        makeDecision();
-
-
-    const category =
-        getCategory(data);
-
-
-    resultIcon.textContent =
-        category.icon;
-
-    resultTitle.textContent =
-        category.title;
-
-    resultBadge.textContent =
-        category.badge;
-
-
-    resultMessage.textContent =
-        buildMessage(
-            data,
-            category
-        );
-
-
-    resultReason.textContent =
-        buildReason(
-            data,
-            category
-        );
-
-
-    waitTip.textContent =
-        getWaitTip(
-            data,
-            category
-        );
-
-
-    renderScoreSummary(data);
-
-
-    inputScreen.classList.remove(
-        "active"
-    );
-
-    resultScreen.classList.add(
-        "active"
-    );
-}
-
-
-/* =========================================================
-   DECIDE BUTTON
-========================================================= */
-
-decideButton.addEventListener(
-    "click",
-    showResult
-);
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-resetButton.addEventListener(
-    "click",
-    () => {
-
-        itemName.value = "";
-
-        price.value = "";
-
-        frequency.value = "";
-
-        wanted.value = "";
-
-        similarValue = "";
-
-
-        document
-        .querySelectorAll(
-            "#similarChoice .choice-button"
-        )
-        .forEach(button => {
-
-            button.classList.remove(
-                "selected"
-            );
-
         });
 
+        // Clear error on input interaction
+        ['itemName', 'frequencySelect', 'durationSelect'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                document.getElementById('errorMsg').classList.remove('visible');
+            });
+        });
 
-        resultMessage.textContent = "";
+        const formView = document.getElementById('formView');
+        const resultView = document.getElementById('resultView');
+        const widgetFooter = document.getElementById('widgetFooter');
+        const decideBtn = document.getElementById('decideBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const errorMsg = document.getElementById('errorMsg');
+        
+        const itemNameInput = document.getElementById('itemName');
+        const itemPriceInput = document.getElementById('itemPrice');
+        const frequencySelect = document.getElementById('frequencySelect');
+        const durationSelect = document.getElementById('durationSelect');
 
-        resultReason.textContent = "";
+        const resultHeadline = document.getElementById('resultHeadline');
+        const resultReason = document.getElementById('resultReason');
+        const resultSubline = document.getElementById('resultSubline');
 
-        waitTip.textContent = "";
+        decideBtn.addEventListener('click', () => {
+            const name = itemNameInput.value.trim();
+            const frequency = frequencySelect.value;
+            const duration = durationSelect.value;
 
-        scoreSummary.innerHTML = "";
+            if (!name || !frequency || !duration) {
+                errorMsg.textContent = "Almost there — please fill in what you're buying and select all options.";
+                errorMsg.classList.add('visible');
+                return;
+            }
 
+            let score = 0;
+            if (selectedSimilar === 'No') score += 2; else score -= 2;
+            if (frequency === 'Daily') score += 3;
+            else if (frequency === 'Weekly') score += 2;
+            else if (frequency === 'Monthly') score += 0;
+            else if (frequency === 'Rarely') score -= 3;
 
-        validation.classList.remove(
-            "show"
-        );
+            if (duration === 'Long') score += 3;
+            else if (duration === 'Medium') score += 1;
+            else if (duration === 'Short') score -= 2;
 
+            let headline, reason, subline;
 
-        resultScreen.classList.remove(
-            "active"
-        );
+            if (score >= 3) {
+                headline = "WORTH CONSIDERING ✨";
+                reason = `You've wanted "${name}" for a reasonable time and expect steady use without redundancy.`;
+                subline = "It sounds like a purchase you'll actually get genuine value from.";
+            } else if (score >= 0) {
+                headline = "PAUSE ⏳";
+                reason = `Your timeline or usage frequency for "${name}" suggests a bit more deliberation is wise.`;
+                subline = "Try waiting 48 hours before pulling the trigger.";
+            } else {
+                headline = "SKIP FOR NOW 🛑";
+                reason = `Given that you already own something similar or plan to use "${name}" rarely, this looks like impulse friction.`;
+                subline = "Save your funds for something higher impact.";
+            }
 
-        inputScreen.classList.add(
-            "active"
-        );
+            resultHeadline.textContent = headline;
+            resultReason.textContent = reason;
+            resultSubline.textContent = subline;
 
-    }
-);
+            formView.style.display = 'none';
+            widgetFooter.style.display = 'none';
+            resultView.style.display = 'flex';
+        });
 
+        resetBtn.addEventListener('click', () => {
+            itemNameInput.value = '';
+            itemPriceInput.value = '';
+            frequencySelect.selectedIndex = 0;
+            durationSelect.selectedIndex = 0;
+            
+            selectedSimilar = 'No';
+            document.querySelectorAll('#similarGroup .radio-box').forEach(b => {
+                if (b.dataset.value === 'No') b.classList.add('active');
+                else b.classList.remove('active');
+            });
 
-/* =========================================================
-   ENTER KEY
-========================================================= */
-
-itemName.addEventListener(
-    "keydown",
-    event => {
-
-        if (event.key === "Enter") {
-
-            decideButton.click();
-
-        }
-
-    }
-);
-
-
-price.addEventListener(
-    "keydown",
-    event => {
-
-        if (event.key === "Enter") {
-
-            decideButton.click();
-
-        }
-
-    }
-);
-
-</script>
-
+            errorMsg.classList.remove('visible');
+            resultView.style.display = 'none';
+            formView.style.display = 'flex';
+            widgetFooter.style.display = 'flex';
+        });
+    </script>
 </body>
 </html>
