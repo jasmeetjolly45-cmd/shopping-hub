@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 
 <meta name="viewport"
-      content="width=device-width,
-               initial-scale=1.0,
-               maximum-scale=1.0,
-               user-scalable=no">
+      content="width=device-width, initial-scale=1.0,
+               maximum-scale=1.0, user-scalable=no">
 
 <title>Do I Really Need This?</title>
 
@@ -82,8 +80,7 @@ body {
 
 
 /* =========================================================
-   OUTER 613 × 447 COMPOSITION
-   DESKTOP — UNCHANGED
+   OUTER COMPOSITION
 ========================================================= */
 
 .composition {
@@ -112,7 +109,7 @@ body {
 
 
 /* =========================================================
-   INNER FOREST GREEN WIDGET
+   FOREST GREEN WIDGET
 ========================================================= */
 
 .widget {
@@ -186,9 +183,7 @@ body {
 ========================================================= */
 
 .header {
-
     text-align: center;
-
     flex-shrink: 0;
 }
 
@@ -475,7 +470,6 @@ body {
 }
 
 .validation.show {
-
     opacity: 1;
 }
 
@@ -516,12 +510,10 @@ body {
 }
 
 .primary-button:hover {
-
     background: var(--gold-light);
 }
 
 .primary-button:active {
-
     transform: scale(.99);
 }
 
@@ -689,7 +681,6 @@ body {
 }
 
 .score-pill strong {
-
     color: var(--cream);
 }
 
@@ -754,13 +745,12 @@ body {
 
 
 /* =========================================================
-   MOBILE
+   NOTION MOBILE
    IMPORTANT:
-   The composition is allowed to become slightly taller.
-   We are NOT aggressively shrinking the UI.
+   USE 900px, NOT 613px.
 ========================================================= */
 
-@media (max-width: 613px) {
+@media (max-width: 900px) {
 
     html,
     body {
@@ -783,9 +773,7 @@ body {
 
 
     /*
-       Instead of forcing the entire 613 × 447 unit
-       to become extremely small vertically, mobile
-       gets a little more vertical room.
+       Keep the whole visual unit proportional.
     */
 
     .composition {
@@ -794,27 +782,18 @@ body {
 
         max-width: 613px;
 
-        /*
-           Slightly taller mobile composition.
-           This gives the form breathing room.
-        */
-        aspect-ratio: 613 / 475;
+        aspect-ratio: 613 / 447;
 
         flex: 0 0 auto;
 
+        background-size: 100% 100%;
+
         overflow: hidden;
-
-        /*
-           Preserve the decorative image as much as possible.
-        */
-        background-size: cover;
-
-        background-position: center;
     }
 
 
     /*
-       Green card remains proportionally inset.
+       Same beige frame relationship.
     */
 
     .widget {
@@ -822,29 +801,25 @@ body {
         left: 5.873%;
         right: 5.873%;
 
-        top: 7.5%;
-        bottom: 7.5%;
+        top: 8.054%;
+        bottom: 8.054%;
 
         border-radius: 18px;
     }
 
 
-    /* -----------------------------------------------------
-       SCREEN
-    ----------------------------------------------------- */
+    /*
+       Slightly more compact, but NOT cramped.
+    */
 
     .screen {
 
         padding:
-            15px
-            16px
-            12px;
+            17px
+            18px
+            13px;
     }
 
-
-    /* -----------------------------------------------------
-       HEADER
-    ----------------------------------------------------- */
 
     .header-icon {
 
@@ -870,24 +845,28 @@ body {
     }
 
 
-    /* -----------------------------------------------------
-       FORM
-       Comfortable spacing — NOT cramped.
-    ----------------------------------------------------- */
-
     .form-area {
 
-        margin-top: 11px;
+        margin-top: 10px;
 
-        gap: 7px;
+        gap: 6px;
 
-        overflow: hidden;
+        /*
+           IMPORTANT:
+           Do not clip the last field.
+        */
+
+        overflow: visible;
+
+        flex: 1;
+
+        min-height: 0;
     }
 
 
     .field-label {
 
-        margin-bottom: 4px;
+        margin-bottom: 3px;
 
         font-size: 6px;
 
@@ -898,7 +877,7 @@ body {
     .field-input,
     .field-select {
 
-        height: 27px;
+        height: 26px;
 
         padding:
             0
@@ -913,12 +892,8 @@ body {
     .field-select {
 
         background-position:
-            calc(100% - 11px) 11px,
-            calc(100% - 7px) 11px;
-
-        background-size:
-            4px 4px,
-            4px 4px;
+            calc(100% - 11px) 10px,
+            calc(100% - 7px) 10px;
     }
 
 
@@ -936,7 +911,7 @@ body {
 
     .choice-button {
 
-        height: 27px;
+        height: 26px;
 
         border-radius: 6px;
 
@@ -944,23 +919,15 @@ body {
     }
 
 
-    /* -----------------------------------------------------
-       VALIDATION
-    ----------------------------------------------------- */
-
     .validation {
 
-        min-height: 9px;
+        min-height: 8px;
 
         margin-top: 1px;
 
         font-size: 6px;
     }
 
-
-    /* -----------------------------------------------------
-       BUTTON
-    ----------------------------------------------------- */
 
     .primary-button {
 
@@ -974,16 +941,16 @@ body {
     }
 
 
-    /* -----------------------------------------------------
+    /* =====================================================
        RESULT MOBILE
-    ----------------------------------------------------- */
+    ===================================================== */
 
     .result-screen {
 
         padding:
-            15px
-            16px
-            12px;
+            17px
+            18px
+            13px;
     }
 
 
@@ -1076,42 +1043,23 @@ body {
 
 
 /* =========================================================
-   VERY SMALL PHONES
-   Still comfortable — only slightly smaller.
+   VERY SMALL NOTION MOBILE
 ========================================================= */
 
-@media (max-width: 380px) {
-
-    .composition {
-
-        /*
-           Give very small phones a little more height.
-        */
-        aspect-ratio: 613 / 490;
-    }
-
-
-    .widget {
-
-        top: 7%;
-        bottom: 7%;
-
-        border-radius: 17px;
-    }
-
+@media (max-width: 500px) {
 
     .screen {
 
         padding:
-            13px
-            13px
-            10px;
+            15px
+            16px
+            11px;
     }
 
 
     .title {
 
-        font-size: 17px;
+        font-size: 18px;
     }
 
 
@@ -1125,13 +1073,13 @@ body {
 
         margin-top: 9px;
 
-        gap: 6px;
+        gap: 5px;
     }
 
 
     .field-label {
 
-        font-size: 5.5px;
+        font-size: 5.7px;
 
         margin-bottom: 3px;
     }
@@ -1158,7 +1106,7 @@ body {
 
         height: 29px;
 
-        font-size: 6.7px;
+        font-size: 6.8px;
     }
 
 }
@@ -1169,308 +1117,307 @@ body {
 
 <body>
 
-
 <div class="composition">
 
-    <div class="widget">
+<div class="widget">
 
 
-        <!-- =================================================
-             INPUT SCREEN
-        ================================================= -->
+<!-- =====================================================
+     INPUT SCREEN
+===================================================== -->
 
-        <section
-            class="screen active"
-            id="inputScreen"
-        >
+<section
+    class="screen active"
+    id="inputScreen"
+>
 
-            <div class="header">
+<div class="header">
 
-                <div class="header-icon">
-                    🛍️
-                </div>
+<div class="header-icon">
+🛍️
+</div>
 
-                <h1 class="title">
-                    Do I Really Need This?
-                </h1>
+<h1 class="title">
+Do I Really Need This?
+</h1>
 
-                <p class="subtitle">
-                    A quick reality check before you buy.
-                </p>
+<p class="subtitle">
+A quick reality check before you buy.
+</p>
 
-            </div>
+</div>
 
 
-            <div
-                class="form-area"
-                id="formArea"
-            >
+<div
+    class="form-area"
+    id="formArea"
+>
 
 
-                <div class="field">
+<div class="field">
 
-                    <label
-                        class="field-label"
-                        for="itemName"
-                    >
-                        What are you considering buying?
-                    </label>
+<label
+    class="field-label"
+    for="itemName"
+>
+What are you considering buying?
+</label>
 
-                    <input
-                        id="itemName"
-                        class="field-input"
-                        type="text"
-                        placeholder="New headphones"
-                        maxlength="80"
-                        autocomplete="off"
-                    >
+<input
+    id="itemName"
+    class="field-input"
+    type="text"
+    placeholder="New headphones"
+    maxlength="80"
+    autocomplete="off"
+>
 
-                </div>
+</div>
 
 
-                <div class="field">
+<div class="field">
 
-                    <label
-                        class="field-label"
-                        for="price"
-                    >
-                        Price
-                    </label>
+<label
+    class="field-label"
+    for="price"
+>
+Price
+</label>
 
-                    <input
-                        id="price"
-                        class="field-input"
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        placeholder="180"
-                        inputmode="decimal"
-                    >
+<input
+    id="price"
+    class="field-input"
+    type="number"
+    min="0"
+    step="0.01"
+    placeholder="180"
+    inputmode="decimal"
+>
 
-                </div>
+</div>
 
 
-                <div class="field-grid">
+<div class="field-grid">
 
 
-                    <div class="field">
+<div class="field">
 
-                        <label
-                            class="field-label"
-                            for="frequency"
-                        >
-                            How often will you use it?
-                        </label>
+<label
+    class="field-label"
+    for="frequency"
+>
+How often will you use it?
+</label>
 
-                        <select
-                            id="frequency"
-                            class="field-select"
-                        >
+<select
+    id="frequency"
+    class="field-select"
+>
 
-                            <option value="">
-                                Select frequency
-                            </option>
+<option value="">
+Select frequency
+</option>
 
-                            <option value="daily">
-                                Daily
-                            </option>
+<option value="daily">
+Daily
+</option>
 
-                            <option value="several">
-                                Several times a week
-                            </option>
+<option value="several">
+Several times a week
+</option>
 
-                            <option value="weekly">
-                                Weekly
-                            </option>
+<option value="weekly">
+Weekly
+</option>
 
-                            <option value="monthly">
-                                A few times a month
-                            </option>
+<option value="monthly">
+A few times a month
+</option>
 
-                            <option value="rarely">
-                                Rarely
-                            </option>
+<option value="rarely">
+Rarely
+</option>
 
-                        </select>
+</select>
 
-                    </div>
+</div>
 
 
-                    <div class="field">
+<div class="field">
 
-                        <label
-                            class="field-label"
-                            for="wanted"
-                        >
-                            How long have you wanted it?
-                        </label>
+<label
+    class="field-label"
+    for="wanted"
+>
+How long have you wanted it?
+</label>
 
-                        <select
-                            id="wanted"
-                            class="field-select"
-                        >
+<select
+    id="wanted"
+    class="field-select"
+>
 
-                            <option value="">
-                                Select timeframe
-                            </option>
+<option value="">
+Select timeframe
+</option>
 
-                            <option value="week">
-                                Less than a week
-                            </option>
+<option value="week">
+Less than a week
+</option>
 
-                            <option value="weeks">
-                                1–4 weeks
-                            </option>
+<option value="weeks">
+1–4 weeks
+</option>
 
-                            <option value="months1">
-                                1–3 months
-                            </option>
+<option value="months1">
+1–3 months
+</option>
 
-                            <option value="months3">
-                                3–6 months
-                            </option>
+<option value="months3">
+3–6 months
+</option>
 
-                            <option value="months6">
-                                6+ months
-                            </option>
+<option value="months6">
+6+ months
+</option>
 
-                        </select>
+</select>
 
-                    </div>
+</div>
 
-                </div>
+</div>
 
 
-                <div class="field">
+<div class="field">
 
-                    <label class="field-label">
-                        Do you already own something similar?
-                    </label>
+<label class="field-label">
+Do you already own something similar?
+</label>
 
-                    <div
-                        class="choice-group"
-                        id="similarChoice"
-                    >
+<div
+    class="choice-group"
+    id="similarChoice"
+>
 
-                        <button
-                            type="button"
-                            class="choice-button"
-                            data-value="yes"
-                        >
-                            Yes
-                        </button>
+<button
+    type="button"
+    class="choice-button"
+    data-value="yes"
+>
+Yes
+</button>
 
-                        <button
-                            type="button"
-                            class="choice-button"
-                            data-value="no"
-                        >
-                            No
-                        </button>
+<button
+    type="button"
+    class="choice-button"
+    data-value="no"
+>
+No
+</button>
 
-                    </div>
+</div>
 
-                </div>
+</div>
 
 
-            </div>
+</div>
 
 
-            <div
-                class="validation"
-                id="validation"
-            >
-                Almost there — fill in the details above.
-            </div>
+<div
+    class="validation"
+    id="validation"
+>
+Almost there — fill in the details above.
+</div>
 
 
-            <button
-                type="button"
-                class="primary-button"
-                id="decideButton"
-            >
-                Decide For Me ✨
-            </button>
+<button
+    type="button"
+    class="primary-button"
+    id="decideButton"
+>
+Decide For Me ✨
+</button>
 
-        </section>
+</section>
 
 
-        <!-- =================================================
-             RESULT SCREEN
-        ================================================= -->
+<!-- =====================================================
+     RESULT SCREEN
+===================================================== -->
 
-        <section
-            class="screen result-screen"
-            id="resultScreen"
-        >
+<section
+    class="screen result-screen"
+    id="resultScreen"
+>
 
-            <div class="header">
+<div class="header">
 
-                <div
-                    class="result-icon"
-                    id="resultIcon"
-                >
-                    ✨
-                </div>
+<div
+    class="result-icon"
+    id="resultIcon"
+>
+✨
+</div>
 
-                <p class="result-kicker">
-                    RESULT
-                </p>
+<p class="result-kicker">
+RESULT
+</p>
 
-                <h1
-                    class="result-title"
-                    id="resultTitle"
-                >
-                    WORTH CONSIDERING
-                </h1>
+<h1
+    class="result-title"
+    id="resultTitle"
+>
+WORTH CONSIDERING
+</h1>
 
-                <div
-                    class="result-badge"
-                    id="resultBadge"
-                >
-                    INTENTIONAL PURCHASE
-                </div>
+<div
+    class="result-badge"
+    id="resultBadge"
+>
+INTENTIONAL PURCHASE
+</div>
 
-            </div>
+</div>
 
 
-            <div class="result-content">
+<div class="result-content">
 
-                <p
-                    class="result-message"
-                    id="resultMessage"
-                ></p>
+<p
+    class="result-message"
+    id="resultMessage"
+></p>
 
-                <p
-                    class="result-reason"
-                    id="resultReason"
-                ></p>
+<p
+    class="result-reason"
+    id="resultReason"
+></p>
 
-                <div
-                    class="score-summary"
-                    id="scoreSummary"
-                ></div>
+<div
+    class="score-summary"
+    id="scoreSummary"
+></div>
 
-                <div
-                    class="wait-tip"
-                    id="waitTip"
-                ></div>
+<div
+    class="wait-tip"
+    id="waitTip"
+></div>
 
-            </div>
+</div>
 
 
-            <button
-                type="button"
-                class="reset-button"
-                id="resetButton"
-            >
-                Reset ↻
-            </button>
+<button
+    type="button"
+    class="reset-button"
+    id="resetButton"
+>
+Reset ↻
+</button>
 
-        </section>
+</section>
 
 
-    </div>
+</div>
 
 </div>
 
@@ -1537,42 +1484,42 @@ let similarValue = "";
 ========================================================= */
 
 document
-    .querySelectorAll(
-        "#similarChoice .choice-button"
-    )
-    .forEach(button => {
+.querySelectorAll(
+    "#similarChoice .choice-button"
+)
+.forEach(button => {
 
-        button.addEventListener(
-            "click",
-            () => {
+button.addEventListener(
+    "click",
+    () => {
 
-                similarValue =
-                    button.dataset.value;
+        similarValue =
+            button.dataset.value;
 
-                document
-                    .querySelectorAll(
-                        "#similarChoice .choice-button"
-                    )
-                    .forEach(other => {
+        document
+        .querySelectorAll(
+            "#similarChoice .choice-button"
+        )
+        .forEach(other => {
 
-                        other.classList.remove(
-                            "selected"
-                        );
+            other.classList.remove(
+                "selected"
+            );
 
-                    });
+        });
 
-                button.classList.add(
-                    "selected"
-                );
-
-                validation.classList.remove(
-                    "show"
-                );
-
-            }
+        button.classList.add(
+            "selected"
         );
 
-    });
+        validation.classList.remove(
+            "show"
+        );
+
+    }
+);
+
+});
 
 
 /* =========================================================
@@ -1584,89 +1531,91 @@ document
     price,
     frequency,
     wanted
-].forEach(element => {
+]
+.forEach(element => {
 
-    element.addEventListener(
-        "input",
-        () => {
-            validation.classList.remove("show");
-        }
-    );
+element.addEventListener(
+    "input",
+    () => {
+        validation.classList.remove("show");
+    }
+);
 
-    element.addEventListener(
-        "change",
-        () => {
-            validation.classList.remove("show");
-        }
-    );
+element.addEventListener(
+    "change",
+    () => {
+        validation.classList.remove("show");
+    }
+);
 
 });
 
 
 function validate() {
 
-    if (!itemName.value.trim()) {
+if (!itemName.value.trim()) {
 
-        validation.textContent =
-            "Almost there — tell me what you're buying first.";
+    validation.textContent =
+        "Almost there — tell me what you're buying first.";
 
-        validation.classList.add("show");
+    validation.classList.add("show");
 
-        itemName.focus();
+    itemName.focus();
 
-        return false;
-    }
+    return false;
+}
 
-    if (
-        price.value === "" ||
-        Number(price.value) < 0
-    ) {
+if (
+    price.value === "" ||
+    Number(price.value) < 0
+) {
 
-        validation.textContent =
-            "Add the price so I can factor it in.";
+    validation.textContent =
+        "Add the price so I can factor it in.";
 
-        validation.classList.add("show");
+    validation.classList.add("show");
 
-        price.focus();
+    price.focus();
 
-        return false;
-    }
+    return false;
+}
 
-    if (!frequency.value) {
+if (!frequency.value) {
 
-        validation.textContent =
-            "Tell me how often you think you'll use it.";
+    validation.textContent =
+        "Tell me how often you think you'll use it.";
 
-        validation.classList.add("show");
+    validation.classList.add("show");
 
-        frequency.focus();
+    frequency.focus();
 
-        return false;
-    }
+    return false;
+}
 
-    if (!similarValue) {
+if (!similarValue) {
 
-        validation.textContent =
-            "Tell me whether you already own something similar.";
+    validation.textContent =
+        "Tell me whether you already own something similar.";
 
-        validation.classList.add("show");
+    validation.classList.add("show");
 
-        return false;
-    }
+    return false;
+}
 
-    if (!wanted.value) {
+if (!wanted.value) {
 
-        validation.textContent =
-            "Tell me how long you've wanted it.";
+    validation.textContent =
+        "Tell me how long you've wanted it.";
 
-        validation.classList.add("show");
+    validation.classList.add("show");
 
-        return false;
-    }
+    return false;
+}
 
-    validation.classList.remove("show");
+validation.classList.remove("show");
 
-    return true;
+return true;
+
 }
 
 
@@ -1704,48 +1653,49 @@ const similarScores = {
 
 function getPriceScore(value) {
 
-    if (value <= 50) return 1;
+if (value <= 50) return 1;
 
-    if (value <= 150) return 0;
+if (value <= 150) return 0;
 
-    if (value <= 300) return -1;
+if (value <= 300) return -1;
 
-    if (value <= 500) return -2;
+if (value <= 500) return -2;
 
-    return -3;
+return -3;
+
 }
 
 
 /* =========================================================
-   TEXT HELPERS
+   TEXT
 ========================================================= */
 
 function frequencyText(value) {
 
-    return {
+return {
 
-        daily: "daily",
-        several: "several times a week",
-        weekly: "weekly",
-        monthly: "a few times a month",
-        rarely: "rarely"
+    daily: "daily",
+    several: "several times a week",
+    weekly: "weekly",
+    monthly: "a few times a month",
+    rarely: "rarely"
 
-    }[value];
+}[value];
 
 }
 
 
 function wantedText(value) {
 
-    return {
+return {
 
-        week: "less than a week",
-        weeks: "1–4 weeks",
-        months1: "1–3 months",
-        months3: "3–6 months",
-        months6: "6+ months"
+    week: "less than a week",
+    weeks: "1–4 weeks",
+    months1: "1–3 months",
+    months3: "3–6 months",
+    months6: "6+ months"
 
-    }[value];
+}[value];
 
 }
 
@@ -1756,67 +1706,68 @@ function wantedText(value) {
 
 function makeDecision() {
 
-    const data = {
+const data = {
 
-        name:
-            itemName.value.trim(),
+    name:
+        itemName.value.trim(),
 
-        priceValue:
-            Number(price.value),
+    priceValue:
+        Number(price.value),
 
-        frequency:
-            frequency.value,
+    frequency:
+        frequency.value,
 
-        wanted:
-            wanted.value,
+    wanted:
+        wanted.value,
 
-        similar:
-            similarValue
+    similar:
+        similarValue
 
-    };
-
-
-    data.frequencyScore =
-        frequencyScores[data.frequency];
-
-    data.wantedScore =
-        wantedScores[data.wanted];
-
-    data.similarScore =
-        similarScores[data.similar];
-
-    data.priceScore =
-        getPriceScore(data.priceValue);
+};
 
 
-    data.score =
-        data.frequencyScore +
-        data.wantedScore +
-        data.similarScore +
-        data.priceScore;
+data.frequencyScore =
+    frequencyScores[data.frequency];
+
+data.wantedScore =
+    wantedScores[data.wanted];
+
+data.similarScore =
+    similarScores[data.similar];
+
+data.priceScore =
+    getPriceScore(data.priceValue);
 
 
-    if (
-        data.frequencyScore >= 3 &&
-        data.wantedScore >= 2
-    ) {
-
-        data.score += 1;
-
-    }
+data.score =
+    data.frequencyScore +
+    data.wantedScore +
+    data.similarScore +
+    data.priceScore;
 
 
-    if (
-        data.similar === "yes" &&
-        data.frequencyScore <= 1
-    ) {
+if (
+    data.frequencyScore >= 3 &&
+    data.wantedScore >= 2
+) {
 
-        data.score -= 2;
+    data.score += 1;
 
-    }
+}
 
 
-    return data;
+if (
+    data.similar === "yes" &&
+    data.frequencyScore <= 1
+) {
+
+    data.score -= 2;
+
+}
+
+
+return data;
+
 }
 
 
@@ -1826,39 +1777,39 @@ function makeDecision() {
 
 function getCategory(data) {
 
-    if (data.score >= 5) {
+if (data.score >= 5) {
 
-        return {
+return {
 
-            title: "WORTH CONSIDERING",
-            icon: "🟢",
-            badge: "INTENTIONAL PURCHASE"
+    title: "WORTH CONSIDERING",
+    icon: "🟢",
+    badge: "INTENTIONAL PURCHASE"
 
-        };
+};
 
-    }
-
-
-    if (data.score <= 0) {
-
-        return {
-
-            title: "SKIP FOR NOW",
-            icon: "🔴",
-            badge: "PROBABLY NOT NECESSARY"
-
-        };
-
-    }
+}
 
 
-    return {
+if (data.score <= 0) {
 
-        title: "PAUSE",
-        icon: "🟡",
-        badge: "GIVE IT A LITTLE MORE TIME"
+return {
 
-    };
+    title: "SKIP FOR NOW",
+    icon: "🔴",
+    badge: "PROBABLY NOT NECESSARY"
+
+};
+
+}
+
+
+return {
+
+    title: "PAUSE",
+    icon: "🟡",
+    badge: "GIVE IT A LITTLE MORE TIME"
+
+};
 
 }
 
@@ -1869,134 +1820,133 @@ function getCategory(data) {
 
 function buildMessage(data, category) {
 
-    const name =
-        data.name;
+const name = data.name;
 
-    const freq =
-        frequencyText(data.frequency);
+const freq =
+    frequencyText(data.frequency);
 
-    const wanted =
-        wantedText(data.wanted);
-
-
-    if (
-        category.title ===
-        "WORTH CONSIDERING"
-    ) {
-
-        if (
-            data.similar === "no" &&
-            data.frequencyScore >= 3
-        ) {
-
-            return (
-                `You've wanted ${name} for ${wanted} ` +
-                `and expect to use it ${freq}.`
-            );
-
-        }
+const wanted =
+    wantedText(data.wanted);
 
 
-        if (
-            data.wantedScore >= 2 &&
-            data.similar === "no"
-        ) {
+if (
+    category.title ===
+    "WORTH CONSIDERING"
+) {
 
-            return (
-                `${name} has stayed on your mind for ${wanted}, ` +
-                `and you don't already own something similar.`
-            );
+if (
+    data.similar === "no" &&
+    data.frequencyScore >= 3
+) {
 
-        }
+return (
+    `You've wanted ${name} for ${wanted} ` +
+    `and expect to use it ${freq}.`
+);
 
-
-        return (
-            `${name} looks like something you'll actually ` +
-            `use rather than a passing impulse.`
-        );
-
-    }
+}
 
 
-    if (
-        category.title ===
-        "PAUSE"
-    ) {
+if (
+    data.wantedScore >= 2 &&
+    data.similar === "no"
+) {
 
-        if (
-            data.wantedScore <= 0 &&
-            data.frequencyScore >= 2
-        ) {
+return (
+    `${name} has stayed on your mind for ${wanted}, ` +
+    `and you don't already own something similar.`
+);
 
-            return (
-                `You may use ${name} often, but you've only ` +
-                `wanted it for ${wanted}.`
-            );
-
-        }
+}
 
 
-        if (
-            data.priceScore <= -1 &&
-            data.wantedScore <= 1
-        ) {
+return (
+    `${name} looks like something you'll actually ` +
+    `use rather than a passing impulse.`
+);
 
-            return (
-                `${name} is a meaningful spend, and the desire ` +
-                `hasn't had much time to prove itself.`
-            );
-
-        }
+}
 
 
-        return (
-            `${name} has some potential, but a little more ` +
-            `distance could make the decision clearer.`
-        );
+if (
+    category.title ===
+    "PAUSE"
+) {
 
-    }
+if (
+    data.wantedScore <= 0 &&
+    data.frequencyScore >= 2
+) {
 
+return (
+    `You may use ${name} often, but you've only ` +
+    `wanted it for ${wanted}.`
+);
 
-    if (
-        data.similar === "yes" &&
-        data.frequencyScore <= 1
-    ) {
-
-        return (
-            `You already own something similar to ${name} ` +
-            `and don't expect to use this one very often.`
-        );
-
-    }
+}
 
 
-    if (
-        data.wantedScore <= -1 &&
-        data.frequencyScore <= 1
-    ) {
+if (
+    data.priceScore <= -1 &&
+    data.wantedScore <= 1
+) {
 
-        return (
-            `You've only wanted ${name} for ${wanted} ` +
-            `and don't expect to use it very often.`
-        );
+return (
+    `${name} is a meaningful spend, and the desire ` +
+    `hasn't had much time to prove itself.`
+);
 
-    }
-
-
-    if (data.priceScore <= -2) {
-
-        return (
-            `${name} is relatively expensive without enough ` +
-            `evidence yet that you'll get frequent use from it.`
-        );
-
-    }
+}
 
 
-    return (
-        `${name} doesn't currently have enough strong reasons ` +
-        `to justify making the purchase.`
-    );
+return (
+    `${name} has some potential, but a little more ` +
+    `distance could make the decision clearer.`
+);
+
+}
+
+
+if (
+    data.similar === "yes" &&
+    data.frequencyScore <= 1
+) {
+
+return (
+    `You already own something similar to ${name} ` +
+    `and don't expect to use this one very often.`
+);
+
+}
+
+
+if (
+    data.wantedScore <= -1 &&
+    data.frequencyScore <= 1
+) {
+
+return (
+    `You've only wanted ${name} for ${wanted} ` +
+    `and don't expect to use it very often.`
+);
+
+}
+
+
+if (data.priceScore <= -2) {
+
+return (
+    `${name} is relatively expensive without enough ` +
+    `evidence yet that you'll get frequent use from it.`
+);
+
+}
+
+
+return (
+    `${name} doesn't currently have enough strong reasons ` +
+    `to justify making the purchase.`
+);
 
 }
 
@@ -2007,87 +1957,87 @@ function buildMessage(data, category) {
 
 function buildReason(data, category) {
 
-    const reasons = [];
+const reasons = [];
 
 
-    if (data.frequencyScore >= 3) {
+if (data.frequencyScore >= 3) {
 
-        reasons.push("frequent use");
+reasons.push("frequent use");
 
-    }
-    else if (data.frequencyScore <= 0) {
+}
+else if (data.frequencyScore <= 0) {
 
-        reasons.push("limited use");
+reasons.push("limited use");
 
-    }
-
-
-    if (data.wantedScore >= 2) {
-
-        reasons.push("a lasting desire");
-
-    }
-    else if (data.wantedScore <= -1) {
-
-        reasons.push("a very recent desire");
-
-    }
+}
 
 
-    if (data.similar === "no") {
+if (data.wantedScore >= 2) {
 
-        reasons.push("no obvious duplicate");
+reasons.push("a lasting desire");
 
-    }
-    else {
+}
+else if (data.wantedScore <= -1) {
 
-        reasons.push(
-            "something similar already in your life"
-        );
+reasons.push("a very recent desire");
 
-    }
+}
 
 
-    const formatted =
-        reasons.length === 1
-            ? reasons[0]
-            : reasons.length === 2
-                ? reasons[0] + " and " + reasons[1]
-                : reasons.slice(0,-1).join(", ") +
-                  ", and " +
-                  reasons[reasons.length - 1];
+if (data.similar === "no") {
+
+reasons.push("no obvious duplicate");
+
+}
+else {
+
+reasons.push(
+    "something similar already in your life"
+);
+
+}
 
 
-    if (
-        category.title ===
-        "WORTH CONSIDERING"
-    ) {
-
-        return (
-            `The strongest signals are ${formatted}. ` +
-            `That combination points toward a more intentional purchase.`
-        );
-
-    }
+const formatted =
+    reasons.length === 1
+        ? reasons[0]
+        : reasons.length === 2
+            ? reasons[0] + " and " + reasons[1]
+            : reasons.slice(0,-1).join(", ") +
+              ", and " +
+              reasons[reasons.length - 1];
 
 
-    if (
-        category.title ===
-        "PAUSE"
-    ) {
+if (
+    category.title ===
+    "WORTH CONSIDERING"
+) {
 
-        return (
-            `The signals are mixed: ${formatted}. ` +
-            `Waiting briefly can help separate genuine need from impulse.`
-        );
+return (
+    `The strongest signals are ${formatted}. ` +
+    `That combination points toward a more intentional purchase.`
+);
 
-    }
+}
 
 
-    return (
-        `The strongest warning signs are ${formatted}. ` +
-        `Right now, the purchase looks more optional than necessary.`
-    );
+if (
+    category.title ===
+    "PAUSE"
+) {
+
+return (
+    `The signals are mixed: ${formatted}. ` +
+    `Waiting briefly can help separate genuine need from impulse.`
+);
+
+}
+
+
+return (
+    `The strongest warning signs are ${formatted}. ` +
+    `Right now, the purchase looks more optional than necessary.`
+);
 
 }
 
@@ -2098,28 +2048,29 @@ function buildReason(data, category) {
 
 function getWaitTip(data, category) {
 
-    if (category.title === "PAUSE") {
+if (category.title === "PAUSE") {
 
-        return "Try waiting 48 hours before deciding.";
+return "Try waiting 48 hours before deciding.";
 
-    }
+}
 
-    if (category.title === "SKIP FOR NOW") {
+if (category.title === "SKIP FOR NOW") {
 
-        return "Keep it on your wishlist instead of your cart.";
+return "Keep it on your wishlist instead of your cart.";
 
-    }
+}
 
-    if (
-        data.wanted === "months6" &&
-        data.frequencyScore >= 3
-    ) {
+if (
+    data.wanted === "months6" &&
+    data.frequencyScore >= 3
+) {
 
-        return "This one has earned a place on your shortlist.";
+return "This one has earned a place on your shortlist.";
 
-    }
+}
 
-    return "";
+return "";
+
 }
 
 
@@ -2129,37 +2080,37 @@ function getWaitTip(data, category) {
 
 function renderScoreSummary(data) {
 
-    scoreSummary.innerHTML = "";
+scoreSummary.innerHTML = "";
 
-    const items = [
+const items = [
 
-        ["Use", data.frequencyScore],
-        ["Want", data.wantedScore],
-        ["Duplicate", data.similarScore],
-        ["Price", data.priceScore]
+    ["Use", data.frequencyScore],
+    ["Want", data.wantedScore],
+    ["Duplicate", data.similarScore],
+    ["Price", data.priceScore]
 
-    ];
+];
 
 
-    items.forEach(item => {
+items.forEach(item => {
 
-        const pill =
-            document.createElement("div");
+const pill =
+    document.createElement("div");
 
-        pill.className =
-            "score-pill";
+pill.className =
+    "score-pill";
 
-        const sign =
-            item[1] > 0 ? "+" : "";
+const sign =
+    item[1] > 0 ? "+" : "";
 
-        pill.innerHTML =
-            `${item[0]} <strong>${sign}${item[1]}</strong>`;
+pill.innerHTML =
+    `${item[0]} <strong>${sign}${item[1]}</strong>`;
 
-        scoreSummary.appendChild(
-            pill
-        );
+scoreSummary.appendChild(
+    pill
+);
 
-    });
+});
 
 }
 
@@ -2170,65 +2121,60 @@ function renderScoreSummary(data) {
 
 function showResult() {
 
-    if (!validate()) {
+if (!validate()) {
+    return;
+}
 
-        return;
+const data =
+    makeDecision();
 
-    }
-
-
-    const data =
-        makeDecision();
-
-    const category =
-        getCategory(data);
+const category =
+    getCategory(data);
 
 
-    resultIcon.textContent =
-        category.icon;
+resultIcon.textContent =
+    category.icon;
 
-    resultTitle.textContent =
-        category.title;
+resultTitle.textContent =
+    category.title;
 
-    resultBadge.textContent =
-        category.badge;
+resultBadge.textContent =
+    category.badge;
 
-    resultMessage.textContent =
-        buildMessage(
-            data,
-            category
-        );
-
-    resultReason.textContent =
-        buildReason(
-            data,
-            category
-        );
-
-    waitTip.textContent =
-        getWaitTip(
-            data,
-            category
-        );
-
-    renderScoreSummary(
-        data
+resultMessage.textContent =
+    buildMessage(
+        data,
+        category
     );
 
-
-    inputScreen.classList.remove(
-        "active"
+resultReason.textContent =
+    buildReason(
+        data,
+        category
     );
 
-    resultScreen.classList.add(
-        "active"
+waitTip.textContent =
+    getWaitTip(
+        data,
+        category
     );
+
+renderScoreSummary(data);
+
+
+inputScreen.classList.remove(
+    "active"
+);
+
+resultScreen.classList.add(
+    "active"
+);
 
 }
 
 
 /* =========================================================
-   DECIDE
+   BUTTON
 ========================================================= */
 
 decideButton.addEventListener(
@@ -2257,16 +2203,16 @@ resetButton.addEventListener(
 
 
         document
-            .querySelectorAll(
-                "#similarChoice .choice-button"
-            )
-            .forEach(button => {
+        .querySelectorAll(
+            "#similarChoice .choice-button"
+        )
+        .forEach(button => {
 
-                button.classList.remove(
-                    "selected"
-                );
+            button.classList.remove(
+                "selected"
+            );
 
-            });
+        });
 
 
         resultMessage.textContent = "";
@@ -2295,7 +2241,7 @@ resetButton.addEventListener(
 
 
 /* =========================================================
-   ENTER KEY
+   ENTER
 ========================================================= */
 
 itemName.addEventListener(
@@ -2303,9 +2249,7 @@ itemName.addEventListener(
     event => {
 
         if (event.key === "Enter") {
-
             decideButton.click();
-
         }
 
     }
@@ -2317,9 +2261,7 @@ price.addEventListener(
     event => {
 
         if (event.key === "Enter") {
-
             decideButton.click();
-
         }
 
     }
